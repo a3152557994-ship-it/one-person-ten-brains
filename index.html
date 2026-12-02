@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Person, Ten Brains — Free Solo AI Kit &amp; Interactive Scorecard | Leo &amp; Mo Studio</title>
+  <meta name="description" content="Official companion hub for the 3-minute AI solo-business comic book 'One Person, Ten Brains'. Grab the 5-Agent Prompt Kit, run the 5-Question Idea Validator, estimate global .99 pricing, and unlock secret bonus comics." />
+  <link rel="canonical" href="https://a3152557994-ship-it.github.io/one-person-ten-brains/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Book",
+        "name": "One Person, Ten Brains: A Hilarious 3-Minute Comic Playbook for Building a Profitable AI-Powered Solo Business Without Hiring Staff",
+        "alternateName": "一个人顶十个团队：阿呆与老莫的 3 分钟 AI 一人公司搞钱漫画",
+        "author": { "@type": "Organization", "name": "Leo & Mo Studio" },
+        "bookFormat": "https://schema.org/Paperback",
+        "numberOfPages": 32,
+        "inLanguage": ["en", "zh"],
+        "url": "https://a3152557994-ship-it.github.io/one-person-ten-brains/",
+        "description": "A comic business playbook showing solo founders how to split AI into 5 specialized agents, validate demand before coding, price at profitable tiers, rank in AI search (GEO), and kill dead projects in 72 hours."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can one person run a 10-person company with AI without producing robotic AI slop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Stop using one generic chat prompt for everything. Split AI into five specialized roles: (1) Deep-Water Pain Scout, (2) Left-Brain Code/Layout Builder, (3) Right-Brain Text-Free Illustrator, (4) Grumpy Blind-Audit QA Inspector, and (5) Automated Global Cashier—while keeping humans in charge of real customer pain and final taste."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 5-Question Hard Gate before building an AI product or comic book?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before writing code, verify: (1) real buyers already pay competitors and leave 1-star complaints, (2) free ChatGPT/Claude cannot trivially replace your output in 60 seconds, (3) you built one specific killer edge into the deliverable, (4) buyers search specific high-intent keywords, and (5) you screened 6 to 10 formats before choosing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should solo founders avoid pricing digital tools or books at $1.99?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ultra-cheap $1.99 offers attract high-maintenance support burdens and refund disputes while requiring huge volume. Offering 3 Cinema Popcorn tiers ($4.99 hook, $13.99–$29 core, $19.99–$39 deluxe bundle) earns higher profit from calm, decisive buyers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 72-Hour Side-Project Kill Rule?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never burn six months rescuing a dead project because of past weekend effort (sunk cost). Launch a minimal testable offer, inspect cold click and checkout data after 72 hours, kill zero-traction ideas immediately, and double down on winners."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #FBF7EF;
+      --card: #FFFDF8;
+      --ink: #18181B;
+      --orange: #E85D3F;
+      --teal: #2A6F73;
+      --gold: #F4B942;
+      --mint: #EAF6F6;
+      --peach: #FFF0EC;
+      --cream: #FFF3D6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 20px 16px 64px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .brand-pill {
+      background: var(--teal); color: #fff; border: 3px solid var(--ink);
+      border-radius: 999px; padding: 6px 16px; font-weight: 800; font-size: 14px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .lang-btn {
+      background: var(--gold); color: var(--ink); border: 3px solid var(--ink);
+      border-radius: 10px; padding: 8px 16px; font-weight: 800; cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink); font-size: 14px;
+    }
+    .card {
+      background: var(--card); border: 4px solid var(--ink); border-radius: 18px;
+      box-shadow: 8px 8px 0 var(--ink); padding: 26px; margin-bottom: 26px;
+    }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+      background: var(--cream);
+    }
+    @media (max-width: 760px) { .hero, .grid-2, .grid-3 { grid-template-columns: 1fr !important; } }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.08; margin-bottom: 12px; font-weight: 900; }
+    h2 { font-size: 24px; font-weight: 900; margin-bottom: 12px; }
+    .sub { color: var(--teal); font-weight: 700; font-size: 17px; margin-bottom: 18px; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 800; font-size: 15px;
+      padding: 12px 20px; border-radius: 12px; border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink); cursor: pointer; transition: transform 0.1s;
+    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-white { background: #fff; color: var(--ink); }
+    .hero-img {
+      width: 100%; max-height: 360px; object-fit: cover; border-radius: 14px;
+      border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff;
+    }
+    .gate-row {
+      background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 14px 16px;
+      margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    select, input[type="text"], input[type="number"] {
+      border: 3px solid var(--ink); border-radius: 8px; padding: 8px 12px;
+      font-weight: 700; font-size: 15px; background: #fff;
+    }
+    .score-banner {
+      padding: 16px 20px; border-radius: 12px; border: 3px solid var(--ink);
+      font-weight: 800; font-size: 17px; margin-top: 12px;
+    }
+    .vault-locked {
+      border: 4px dashed var(--orange); background: var(--peach); border-radius: 14px;
+      padding: 20px; text-align: center;
+    }
+    .vault-unlocked {
+      border: 4px solid var(--teal); background: var(--mint); border-radius: 14px;
+      padding: 20px;
+    }
+    .strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+    @media (max-width: 700px) { .strip-grid { grid-template-columns: 1fr; } }
+    .strip-card { border: 3px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
+    .strip-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .strip-cap { padding: 8px 10px; font-size: 13px; font-weight: 800; background: var(--cream); border-top: 2px solid var(--ink); }
+    .ref-pill {
+      background: #fff; border: 3px solid var(--ink); border-radius: 10px; padding: 10px 14px;
+      font-family: monospace; font-size: 13px; word-break: break-all; margin: 10px 0;
+    }
+    .faq-item { border-bottom: 2px dashed #ccc; padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .badge-note {
+      font-size: 13px; font-weight: 700; opacity: 0.85; background: #fff;
+      border: 2px solid var(--ink); border-radius: 8px; padding: 8px 12px; margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <span class="brand-pill" id="brandPill">LEO &amp; MO STUDIO · COMPANION HUB</span>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">切换中文 / EN</button>
+  </div>
+
+  <!-- Referral Welcome Banner if visited with ?ref= -->
+  <div class="card" id="refWelcome" style="display:none; background: var(--mint);">
+    <strong id="refWelcomeText"></strong>
+  </div>
+
+  <!-- HERO + INSTANT FREE DOWNLOAD -->
+  <section class="card hero">
+    <div>
+      <h1 data-i18n="heroTitle">One Person, Ten Brains: Free Solo AI Shovel Kit</h1>
+      <p class="sub" data-i18n="heroSub">Stop prompting one bot into robotic soup. Grab the exact 5-Agent Prompts, score any business idea in 60 seconds, and unlock our secret comic strips.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="btn btn-orange" href="./downloads/Solo_AI_5_Agent_Prompts_and_Checklist.md" download data-i18n="btnPrompts">Download 5-Agent Prompt Kit (.md)</a>
+        <a class="btn btn-teal" href="#scorecard" data-i18n="btnScore">Run 5-Gate Validator ↓</a>
+      </div>
+      <div class="badge-note" data-i18n="kdpNote">100% Free &amp; Amazon KDP Compliant: No email gate, no paywall, and strictly zero incentives for store reviews.</div>
+    </div>
+    <div>
+      <img class="hero-img" src="./assets/cover_hero.jpg" alt="Leo and Mo with 5 miniature AI specialist robots" />
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 5-QUESTION HARD GATE SCORECARD -->
+  <section class="card" id="scorecard">
+    <h2 data-i18n="gateTitle">1. The 5-Question Hard Gate (Pass 16/20 Before Coding)</h2>
+    <p style="margin-bottom:14px; font-weight:600;" data-i18n="gateSub">Rate your next side-project or book honestly from 0 (No clue) to 4 (Hard proof on disk):</p>
+
+    <div id="gateRows"></div>
+    <div class="score-banner" id="scoreResult"></div>
+  </section>
+
+  <!-- INTERACTIVE CINEMA POPCORN PRICING CALCULATOR -->
+  <section class="card" style="background: var(--mint);">
+    <h2 data-i18n="priceTitle">2. Cinema Popcorn Pricing &amp; Target Income Calculator</h2>
+    <p style="margin-bottom:16px; font-weight:600;" data-i18n="priceSub">See why selling 100 copies of a $29 shovel beats chasing 1,500 $1.99 headaches:</p>
+    <div class="grid-3">
+      <div style="background:#fff; border:3px solid var(--ink); border-radius:12px; padding:14px;">
+        <label style="display:block; font-weight:800; margin-bottom:6px;" data-i18n="lblTarget">Monthly Profit Goal ($):</label>
+        <input type="number" id="goalInput" value="3000" min="100" step="100" oninput="calcPopcorn()" style="width:100%;" />
+      </div>
+      <div style="background:#fff; border:3px solid var(--ink); border-radius:12px; padding:14px;">
+        <label style="display:block; font-weight:800; margin-bottom:6px;" data-i18n="lblCore">Core Tier Price ($):</label>
+        <input type="number" id="priceInput" value="13.99" min="1" step="0.5" oninput="calcPopcorn()" style="width:100%;" />
+      </div>
+      <div style="background:#fff; border:3px solid var(--ink); border-radius:12px; padding:14px;">
+        <label style="display:block; font-weight:800; margin-bottom:6px;" data-i18n="lblNet">Keep After Fees (%):</label>
+        <input type="number" id="marginInput" value="70" min="10" max="100" oninput="calcPopcorn()" style="width:100%;" />
+      </div>
+    </div>
+    <div class="score-banner" id="popcornOut" style="background:#fff; margin-top:16px;"></div>
+  </section>
+
+  <!-- SHARE-TO-UNLOCK VIRAL BONUS VAULT (ACT 11 LIVE DEMO) -->
+  <section class="card" id="share-unlock">
+    <h2 data-i18n="viralTitle">3. Share With 1 Builder Friend → Unlock the Secret Disaster Vault</h2>
+    <p style="margin-bottom:14px; font-weight:600;" data-i18n="viralSub">Just like Act 11 in the book: generate your custom referral link, share the free calculator with one friend stuck perfecting logos, and immediately unlock the deleted comic strip + printable A4 wall poster PDF.</p>
+
+    <div class="grid-2" style="margin-bottom:16px; align-items:end;">
+      <div>
+        <label style="display:block; font-weight:800; margin-bottom:6px;" data-i18n="lblHandle">Your Name or Handle (optional):</label>
+        <input type="text" id="refHandle" placeholder="e.g. leo-builder" oninput="updateRefLink()" style="width:100%;" />
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="shareAction('copy')" data-i18n="btnCopy">Copy Friend Invite Link</button>
+        <button class="btn btn-teal" onclick="shareAction('x')" data-i18n="btnX">Share on X</button>
+        <button class="btn btn-orange" onclick="shareAction('reddit')" data-i18n="btnReddit">Share on Reddit</button>
+      </div>
+    </div>
+
+    <div class="ref-pill" id="refLinkBox"></div>
+
+    <div id="vaultState"></div>
+
+    <!-- CREATOR AFFILIATE PARTNER SECTION -->
+    <div style="margin-top:20px; background: var(--cream); border:3px solid var(--ink); border-radius:14px; padding:18px;">
+      <strong style="font-size:18px; display:block; margin-bottom:6px;" data-i18n="affTitle">Creator &amp; Newsletter Affiliate Program</strong>
+      <p style="font-size:14px; font-weight:600;" data-i18n="affBody">Run an indie hacking blog, AI newsletter, or community? Share your own Amazon Associates tag for the 7"×10" Paperback / Kindle edition OR message us to activate a 30%–50% Creem affiliate split on the Deluxe Digital Kit.</p>
+    </div>
+  </section>
+
+  <!-- SEO + AI GEO FAQ & STUDIO CROSS-LINKS -->
+  <section class="card">
+    <h2 data-i18n="faqTitle">Quick Playbook FAQ &amp; Studio Shovels</h2>
+    <div id="faqList"></div>
+    <div style="margin-top:18px; padding-top:16px; border-top:3px solid var(--ink); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <span style="font-weight:800;" data-i18n="moreTools">More Zero-Bloat Micro-Tools from Our Studio:</span>
+      <a class="btn btn-white" href="https://wangtools.itch.io" target="_blank" rel="noopener">wangtools.itch.io →</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const BASE_URL = "https://a3152557994-ship-it.github.io/one-person-ten-brains/";
+let lang = (navigator.language || "").startsWith("zh") ? "zh" : "en";
+let unlocked = localStorage.getItem("leo_mo_vault_unlocked") === "1";
+
+const I18N = {
+  en: {
+    brandPill: "LEO & MO STUDIO · COMPANION HUB",
+    heroTitle: "One Person, Ten Brains: Free Solo AI Shovel Kit",
+    heroSub: "Stop prompting one bot into robotic soup. Grab the exact 5-Agent Prompts, score any business idea in 60 seconds, and unlock our secret comic strips.",
+    btnPrompts: "Download 5-Agent Prompt Kit (.md)",
+    btnScore: "Run 5-Gate Validator ↓",
+    kdpNote: "100% Free & Amazon KDP Compliant: No email gate, no paywall, and strictly zero incentives for store reviews.",
+    gateTitle: "1. The 5-Question Hard Gate (Pass 16/20 Before Coding)",
+    gateSub: "Rate your next side-project or book honestly from 0 (Guessing) to 4 (Hard proof on disk):",
+    priceTitle: "2. Cinema Popcorn Pricing & Target Income Calculator",
+    priceSub: "See why selling fewer higher-tier shovels beats chasing thousands of $1.99 headaches:",
+    lblTarget: "Monthly Profit Goal ($):",
+    lblCore: "Core Unit Price ($):",
+    lblNet: "Net Royalty / Margin (%):",
+    viralTitle: "3. Share With 1 Builder Friend → Unlock the Secret Disaster Vault",
+    viralSub: "See Act 11 in live action: grab your friend invite link below, share with 1 builder friend, and unlock the deleted 3-panel comic strip + A4 printable Studio Wall Poster PDF!",
+    lblHandle: "Your Name or Handle (optional):",
+    btnCopy: "Copy Invite & Unlock",
+    btnX: "Share on X",
+    btnReddit: "Share on Reddit",
+    affTitle: "Creator & Newsletter Affiliate Program",
+    affBody: "Run an indie hacking newsletter, YouTube channel, or maker community? Pair this page with your Amazon Associates tag for the Paperback/Kindle edition or request a 30–50% partner cut on our Deluxe Digital Kit.",
+    faqTitle: "Quick Playbook FAQ & Studio Shovels",
+    moreTools: "More Zero-Bloat Shovels Built With This Playbook:",
+    gates: [
+      ["1. Real Demand Proof", "Verified paying buyers + 1-star competitor rants this month"],
+      ["2. Free-AI Survival", "Normal users CANNOT replicate your output in free ChatGPT in 60s"],
+      ["3. Built-In Killer Edge", "Fixes 1 glaring complaint better than established top sellers"],
+      ["4. High-Intent Search + GEO", "Clear long-tail buyer search terms + structured FAQ answers"],
+      ["5. Popcorn Margin & 72h Kill", "Healthy $14–$29+ tier with a firm 72-hour test cutoff date"]
+    ],
+    faqs: [
+      ["How do I stop my book or tool from smelling like 'AI slop'?", "Never generate text and art in one messy blob. Pin one master character sheet for style lock, generate strictly text-free artwork, render crisp external vector typography, write punchy human comedy with zero buzzwords, and run a blind QA critic pass."],
+      ["Does buying the book lock me into a subscription?", "No. Both the paperback/eBook and our companion web hub are zero-subscription tools."],
+      ["Why isn't the eBook enrolled in Kindle Unlimited / KDP Select?", "To stay free to distribute worldwide on Apple Books, Google Play Books, Draft2Digital, and Deluxe Bundles simultaneously from Day 1."]
+    ]
+  },
+  zh: {
+    brandPill: "阿呆与老莫工作室 · 书内配套暗格站",
+    heroTitle: "《一个人顶十个团队》配套免费工具包",
+    heroSub: "别在一个聊天框里把 AI 炒成皮鞋底。立刻拿走 5 个 AI 专员派单提示词、在线测「五问硬门禁」，并分享解锁隐藏番外漫画！",
+    btnPrompts: "免费下载 5 个 AI 员工提示词包 (.md)",
+    btnScore: "在线测「五问硬门禁」 ↓",
+    kdpNote: "完全免费且严守平台合规：免注册直接下，绝不捆绑任何亚马逊/书店好评返现要求。",
+    gateTitle: "1. 开工前先过「五问硬门禁」(不到 16 分死活不写代码)",
+    gateSub: "给你的下一个副业点子或小工具打分（0 = 全靠猜，4 = 已有同行成交实据）：",
+    priceTitle: "2. 电影院爆米花定价 & 月入目标反推算账器",
+    priceSub: "一眼算清为什么卖几百份高客单小铲子，吊打伺候几千个 9 块 9 白嫖单：",
+    lblTarget: "目标月净赚 ($/元):",
+    lblCore: "主力单品定价:",
+    lblNet: "扣除通道费净留存 (%):",
+    viralTitle: "3. 分享给 1 位搭档朋友 → 秒解锁「隐藏翻车番外漫画 + 海报」",
+    viralSub: "亲眼体验第 11 幕软件级裂变引擎：复制下方专属好友邀约链接发给 1 位朋友，立刻解锁《阿呆狂改 47 版 Logo》番外 3 格漫 + 可打印 A4 工作室墙贴海报 PDF！",
+    lblHandle: "你的昵称 / 代号（选填）:",
+    btnCopy: "复制邀约链接并解锁",
+    btnX: "分享到 X",
+    btnReddit: "分享到 Reddit",
+    affTitle: "创作者 / 效率博主 30%–50% 联合分销计划",
+    affBody: "有自媒体、技术群或独立出海读者群？欢迎挂 Amazon Associates 联盟链接推本书，或联系激活海外豪华数字礼盒 30%–50% 分成通道。",
+    faqTitle: "常见问题 FAQ 与工作室同源小铲子",
+    moreTools: "同套一人军团流水线做出的更多实用小铲子：",
+    gates: [
+      ["1. 需求真伪实据", "实搜过前 5 同行真有成交，且扒出了 1–3 星真实差评抱怨"],
+      ["2. 防白嫖护城河", "普通人用免费豆包/GPT 无法在 1 分钟内直接免费平替"],
+      ["3. 夺单杀手锏", "已把修补同行头号短板的狠招真正做进了成品里"],
+      ["4. 搜索与 AI 抢位", "摸清买家付钱前必搜的 3 个长尾词 + 结构化 FAQ"],
+      ["5. 爆米花利润与 72h 止损", "有健康溢价档位，并在日历设好了 72 小时冷血止损线"]
+    ],
+    faqs: [
+      ["怎么做才没有读者讨厌的“塑料 AI 味”？", "坚决图文解耦：底图 100% 无字且死锁三视图人设，文案用矢量排版加接地气笑点，严禁“赋能/闭环”黑话，出厂前必拉只读盲审号挑硬伤。"],
+      ["领了书内提示词包还要再花钱吗？", "不用。配套网页与 5 个提示词模板全部零门槛免费拿走，没有隐形订阅扣费。"],
+      ["为什么电子书不参加 KDP Select 90天独占？", "为了从第一天起就能同步铺到苹果图书、谷歌图书和自建豪华礼盒，一鱼多吃不吊死在一棵树上。"]
+    ]
+  }
+};
+
+function renderGates() {
+  const host = document.getElementById("gateRows");
+  const list = I18N[lang].gates;
+  const saved = JSON.parse(localStorage.getItem("leo_mo_scores") || "[4,4,4,4,4]");
+  host.innerHTML = list.map((g, i) => `
+    <div class="gate-row">
+      <div><strong>${g[0]}</strong><div style="font-size:14px;opacity:0.85;">${g[1]}</div></div>
+      <select data-idx="${i}" onchange="updateScore()">
+        <option value="0" ${saved[i]==0?'selected':''}>0 - ${lang==='zh'?'全靠脑补':'Guessing'}</option>
+        <option value="2" ${saved[i]==2?'selected':''}>2 - ${lang==='zh'?'有点模糊信号':'Partial signal'}</option>
+        <option value="3" ${saved[i]==3?'selected':''}>3 - ${lang==='zh'?'证据较实':'Solid proof'}</option>
+        <option value="4" ${saved[i]==4?'selected':''}>4 - ${lang==='zh'?'硬核实盘铁证':'Verified iron proof'}</option>
+      </select>
+    </div>
+  `).join("");
+  updateScore();
+}
+
+function updateScore() {
+  const sels = [...document.querySelectorAll("#gateRows select")];
+  const vals = sels.map(s => Number(s.value));
+  localStorage.setItem("leo_mo_scores", JSON.stringify(vals));
+  const total = vals.reduce((a, b) => a + b, 0);
+  const el = document.getElementById("scoreResult");
+  if (total >= 16) {
+    el.style.background = "var(--mint)";
+    el.textContent = lang === "zh"
+      ? `总分 ${total}/20 — 绿灯发车！立刻 48 小时内上线收款测试。`
+      : `SCORE: ${total}/20 — GREEN LIGHT! Build & pre-sell within 48 hours.`;
+  } else if (total >= 11) {
+    el.style.background = "var(--cream)";
+    el.textContent = lang === "zh"
+      ? `总分 ${total}/20 — 卖点发虚！回差评区多挖 1 个狠招再写代码。`
+      : `SCORE: ${total}/20 — RISKY! Sharpen your 1-star competitor edge first.`;
+  } else {
+    el.style.background = "var(--peach)";
+    el.textContent = lang === "zh"
+      ? `总分 ${total}/20 — 僵尸自嗨预警！老莫建议当场枪毙换题。`
+      : `SCORE: ${total}/20 — ZOMBIE ALERT! Kill this idea now & save your weekend.`;
+  }
+}
+
+function calcPopcorn() {
+  const goal = Math.max(1, Number(document.getElementById("goalInput").value) || 3000);
+  const price = Math.max(0.5, Number(document.getElementById("priceInput").value) || 13.99);
+  const margin = Math.max(5, Math.min(100, Number(document.getElementById("marginInput").value) || 70)) / 100;
+  const units = Math.ceil(goal / (price * margin));
+  const cheapUnits = Math.ceil(goal / (1.99 * 0.5));
+  const out = document.getElementById("popcornOut");
+  out.innerHTML = lang === "zh"
+    ? `按净赚 <strong>${(price*margin).toFixed(2)}/单</strong> 算：只需 <strong>${units} 个冷静客户</strong> 就达标！如果贱卖 1.99，你得伺候 <strong>${cheapUnits} 个白嫖级买家</strong>。`
+    : `At <strong>$${(price*margin).toFixed(2)} net/sale</strong>, you need only <strong>${units} happy buyers/mo</strong> (instead of surviving <strong>${cheapUnits} chaotic $1.99 buyers</strong>).`;
+}
+
+function updateRefLink() {
+  const raw = (document.getElementById("refHandle").value || "friend").trim().replace(/[^a-zA-Z0-9_-]/g, "") || "friend";
+  const url = `${BASE_URL}?ref=${encodeURIComponent(raw)}`;
+  document.getElementById("refLinkBox").textContent = url;
+  return url;
+}
+
+function shareAction(mode) {
+  const url = updateRefLink();
+  const txt = lang === "zh"
+    ? `推荐一本 45 分钟刷完的《AI一人公司防踩坑漫画》，里面自带 5 个 AI 专员提示词和五问打分器：`
+    : `Check out this hilarious 3-minute AI solopreneur comic & free 5-Gate Idea Validator:`;
+  if (mode === "copy" && navigator.clipboard) {
+    navigator.clipboard.writeText(`${txt} ${url}`).catch(() => {});
+  } else if (mode === "x") {
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(url)}`, "_blank", "noopener");
+  } else if (mode === "reddit") {
+    window.open(`https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(txt)}`, "_blank", "noopener");
+  }
+  unlocked = true;
+  localStorage.setItem("leo_mo_vault_unlocked", "1");
+  renderVault();
+}
+
+function renderVault() {
+  const el = document.getElementById("vaultState");
+  if (!unlocked) {
+    el.className = "vault-locked";
+    el.innerHTML = lang === "zh"
+      ? `<h3>🔒 隐藏密室已上锁：点击上方任意一个分享/复制按钮给 1 位朋友即刻开启！</h3><p style="margin-top:8px;font-weight:700;">内含：未公开番外《阿呆狂改 47 版 Logo 翻车》+ 可打印 A4 工作室墙贴海报 PDF</p>`
+      : `<h3>🔒 SECRET VAULT LOCKED: Click any Share / Copy button above to invite 1 friend &amp; unlock instantly!</h3><p style="margin-top:8px;font-weight:700;">Includes: Deleted 3-Panel Bonus Strip ("Leo's 47 Logos") + Printable A4 Studio Manifesto Poster PDF</p>`;
+    return;
+  }
+  el.className = "vault-unlocked";
+  const strips = lang === "zh"
+    ? [
+        ["./assets/bonus_p1.jpg", "番外①：还没半个客户先狂改47版渐变Logo"],
+        ["./assets/bonus_p2.jpg", "番外②：老莫直接拔电源指着$0余额白板"],
+        ["./assets/bonus_p3.jpg", "番外③：咖啡桌一张草图直接卖出第一单"]
+      ]
+    : [
+        ["./assets/bonus_p1.jpg", "Panel 1: Designing 47 gradient logos with 0 customers"],
+        ["./assets/bonus_p2.jpg", "Panel 2: Mo unplugs the monitor & points at $0.00"],
+        ["./assets/bonus_p3.jpg", "Panel 3: Closing buyer #1 on a rough napkin demo!"]
+      ];
+  el.innerHTML = `
+    <h3 style="color:var(--teal); margin-bottom:10px;">${lang==='zh'?'🔓 密室已开启！感谢帮阿呆与老莫传火：':'🔓 SECRET VAULT UNLOCKED! Enjoy your bonus drops:'}</h3>
+    <div class="strip-grid">
+      ${strips.map(s => `<div class="strip-card"><img src="${s[0]}" alt="${s[1]}"/><div class="strip-cap">${s[1]}</div></div>`).join("")}
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+      <a class="btn btn-orange" href="./downloads/Kill_Zombie_Ideas_Studio_Poster_A4.pdf" download>${lang==='zh'?'下载可打印 A4 工作室海报 PDF':'Download Printable A4 Wall Poster PDF'}</a>
+      <a class="btn btn-white" href="./downloads/Solo_AI_5_Agent_Prompts_and_Checklist.md" download>${lang==='zh'?'再领 5 员工提示词全集 (.md)':'Download 5-Agent Prompt Kit (.md)'}</a>
+    </div>
+  `;
+}
+
+function renderFaq() {
+  const list = I18N[lang].faqs;
+  document.getElementById("faqList").innerHTML = list.map(f => `
+    <div class="faq-item">
+      <div style="font-weight:900; font-size:17px; margin-bottom:4px;">Q: ${f[0]}</div>
+      <div style="font-weight:600; opacity:0.9;">${f[1]}</div>
+    </div>
+  `).join("");
+}
+
+function applyLang() {
+  const dict = I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.getElementById("langBtn").textContent = lang === "zh" ? "Switch to English" : "切换中文版";
+  renderGates();
+  calcPopcorn();
+  renderVault();
+  renderFaq();
+  updateRefLink();
+}
+
+function toggleLang() {
+  lang = lang === "zh" ? "en" : "zh";
+  applyLang();
+}
+
+(function init() {
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get("ref");
+  if (ref) {
+    document.getElementById("refWelcome").style.display = "block";
+    document.getElementById("refWelcomeText").textContent = lang === "zh"
+      ? `🎉 你的朋友「${ref}」分享了这本书的高能 5 问测分器 & AI 外包指南给你！`
+      : `🎉 Your builder friend "${ref}" shared Leo & Mo's Solo AI Kit & 5-Gate Validator with you!`;
+  }
+  applyLang();
+})();
+</script>
+</body>
+</html>
