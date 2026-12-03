@@ -121,9 +121,29 @@
     .btn-gold { background: var(--gold); color: var(--ink); }
     .btn-white { background: #fff; color: var(--ink); }
     .hero-img {
-      width: 100%; max-height: 360px; object-fit: cover; border-radius: 14px;
-      border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff;
+      width: 100%; max-height: 460px; object-fit: contain; border-radius: 14px;
+      border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #FBF7EF;
     }
+    .sample-card {
+      border: 4px solid var(--ink); border-radius: 14px; overflow: hidden;
+      background: #fff; box-shadow: 6px 6px 0 var(--ink); display: block; text-decoration: none; color: inherit;
+    }
+    .sample-card img { width: 100%; height: auto; display: block; }
+    .sample-cap {
+      padding: 10px 14px; font-weight: 800; font-size: 14px; background: var(--cream);
+      border-top: 3px solid var(--ink); text-align: center;
+    }
+    .tier-card {
+      border: 4px solid var(--ink); border-radius: 16px; padding: 20px; background: #fff;
+      box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .tier-card.featured { background: var(--mint); }
+    .tier-card.deluxe { background: var(--cream); }
+    .tier-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; border: 2px solid var(--ink);
+      font-size: 12px; font-weight: 900; align-self: flex-start; background: #fff;
+    }
+    .tier-price { font-size: 32px; font-weight: 900; line-height: 1.1; }
     .gate-row {
       background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 14px 16px;
       margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
@@ -164,13 +184,16 @@
 <body>
 <div class="container">
   <div class="topbar">
-    <span class="brand-pill" id="brandPill">LEO &amp; MO STUDIO · COMPANION HUB</span>
+    <span class="brand-pill" id="brandPill" data-i18n="brandPill">LEO &amp; MO STUDIO · COMPANION HUB</span>
     <button class="lang-btn" onclick="toggleLang()" id="langBtn">切换中文 / EN</button>
   </div>
 
   <!-- Referral Welcome Banner if visited with ?ref= -->
   <div class="card" id="refWelcome" style="display:none; background: var(--mint);">
-    <strong id="refWelcomeText"></strong>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+      <strong id="refWelcomeText"></strong>
+      <a class="btn btn-orange" href="#get-book" data-i18n="btnGetBook">Get the Full 32-Page Book ↓</a>
+    </div>
   </div>
 
   <!-- HERO + INSTANT FREE DOWNLOAD -->
@@ -179,13 +202,14 @@
       <h1 data-i18n="heroTitle">One Person, Ten Brains: Free Solo AI Shovel Kit</h1>
       <p class="sub" data-i18n="heroSub">Stop prompting one bot into robotic soup. Grab the exact 5-Agent Prompts, score any business idea in 60 seconds, and unlock our secret comic strips.</p>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <a class="btn btn-orange" href="./downloads/Solo_AI_5_Agent_Prompts_and_Checklist.md" download data-i18n="btnPrompts">Download 5-Agent Prompt Kit (.md)</a>
+        <a class="btn btn-orange" id="heroPromptBtn" href="./downloads/Solo_AI_5_Agent_Prompts_and_Checklist.md" download data-i18n="btnPrompts">Download 5-Agent Prompt Kit (.md)</a>
         <a class="btn btn-teal" href="#scorecard" data-i18n="btnScore">Run 5-Gate Validator ↓</a>
+        <a class="btn btn-gold" href="#get-book" data-i18n="btnGetBook">Get the Full 32-Page Book ↓</a>
       </div>
       <div class="badge-note" data-i18n="kdpNote">100% Free &amp; Amazon KDP Compliant: No email gate, no paywall, and strictly zero incentives for store reviews.</div>
     </div>
     <div>
-      <img class="hero-img" src="./assets/cover_hero.jpg" alt="Leo and Mo with 5 miniature AI specialist robots" />
+      <img class="hero-img" id="heroCoverImg" src="./assets/cover_en.jpg" alt="One Person, Ten Brains book cover featuring Leo, Mo, and 5 miniature AI specialist robots" />
     </div>
   </section>
 
@@ -247,6 +271,18 @@
     </div>
   </section>
 
+  <!-- 30-SECOND COMIC PREVIEW & GET THE FULL BOOK CONVERSION FUNNEL -->
+  <section class="card" id="get-book">
+    <h2 data-i18n="bookTitle">4. Read 2 Free Acts + Get the Complete 32-Page Playbook</h2>
+    <p style="margin-bottom:16px; font-weight:600;" data-i18n="bookSub">Not sure if a 3-minute comic book beats 300-page textbooks? Read Act 01 &amp; Act 08 in full right now (tap any page to zoom)—then pick your edition below:</p>
+
+    <div class="grid-2" id="sampleGrid" style="margin-bottom:24px;"></div>
+
+    <h3 style="font-size:20px; font-weight:900; margin-bottom:14px;" data-i18n="tierHeading">Choose Your Edition (Cinema Popcorn Pricing · No Subscriptions):</h3>
+    <div class="grid-3" id="tierGrid"></div>
+    <div class="badge-note" data-i18n="scopeNote">Clear Scope: Every paid edition includes all 13 comic acts &amp; 8 worksheets. Companion prompts, calculators, and secret comic vault stay 100% free forever.</div>
+  </section>
+
   <!-- SEO + AI GEO FAQ & STUDIO CROSS-LINKS -->
   <section class="card">
     <h2 data-i18n="faqTitle">Quick Playbook FAQ &amp; Studio Shovels</h2>
@@ -260,6 +296,12 @@
 
 <script>
 const BASE_URL = "https://a3152557994-ship-it.github.io/one-person-ten-brains/";
+const STORE_LINKS = {
+  kindle: "https://www.amazon.com/s?k=One+Person+Ten+Brains+Leo+Mo+Studio",
+  paperback: "https://www.amazon.com/s?k=One+Person+Ten+Brains+Leo+Mo+Studio",
+  deluxe: "https://wangtools.itch.io"
+};
+let refParam = new URLSearchParams(window.location.search).get("ref") || "";
 let lang = (navigator.language || "").startsWith("zh") ? "zh" : "en";
 let unlocked = localStorage.getItem("leo_mo_vault_unlocked") === "1";
 
@@ -270,6 +312,7 @@ const I18N = {
     heroSub: "Stop prompting one bot into robotic soup. Grab the exact 5-Agent Prompts, score any business idea in 60 seconds, and unlock our secret comic strips.",
     btnPrompts: "Download 5-Agent Prompt Kit (.md)",
     btnScore: "Run 5-Gate Validator ↓",
+    btnGetBook: "Get the Full 32-Page Book ↓",
     kdpNote: "100% Free & Amazon KDP Compliant: No email gate, no paywall, and strictly zero incentives for store reviews.",
     gateTitle: "1. The 5-Question Hard Gate (Pass 16/20 Before Coding)",
     gateSub: "Rate your next side-project or book honestly from 0 (Guessing) to 4 (Hard proof on disk):",
@@ -286,8 +329,48 @@ const I18N = {
     btnReddit: "Share on Reddit",
     affTitle: "Creator & Newsletter Affiliate Program",
     affBody: "Run an indie hacking newsletter, YouTube channel, or maker community? Pair this page with your Amazon Associates tag for the Paperback/Kindle edition or request a 30–50% partner cut on our Deluxe Digital Kit.",
+    bookTitle: "4. Read 2 Free Acts + Get the Complete 32-Page Playbook",
+    bookSub: "Taste the comic style before paying a cent (tap any page to zoom in full-res)—then choose your Cinema Popcorn tier below:",
+    tierHeading: "Choose Your Edition (Zero Subscriptions · Instant Value):",
+    scopeNote: "Crystal-Clear Scope: Every edition delivers all 13 comic acts & 8 worksheets. Prompts, calculators & the bonus vault remain 100% free.",
     faqTitle: "Quick Playbook FAQ & Studio Shovels",
     moreTools: "More Zero-Bloat Shovels Built With This Playbook:",
+    samples: [
+      ["./assets/sample_en_p05.jpg", "Free Sample · Act 01: Stop Treating AI Like a Magic Genie (Click to Zoom)"],
+      ["./assets/sample_en_p17.jpg", "Free Sample · Act 08: The $1.99 Curse & Cinema Popcorn Pricing (Click to Zoom)"]
+    ],
+    tiers: [
+      {
+        cls: "",
+        tag: "SMALL · HOOK EDITION",
+        title: "Full-Color Digital eBook",
+        price: "$4.99",
+        desc: "Illustrated Kindle & Wide EPUB (Apple Books, Google Play, Kobo). Color art + clickable web links.",
+        cta: "Get on Amazon / Store →",
+        urlKey: "kindle",
+        btnCls: "btn-white"
+      },
+      {
+        cls: "featured",
+        tag: "MEDIUM · MOST POPULAR",
+        title: "7\"×10\" Manga Paperback",
+        price: "$13.99",
+        desc: "32 crisp B&W manga screentone pages on white paper + pen-and-paper worksheets you keep on your desk.",
+        cta: "Order Paperback Edition →",
+        urlKey: "paperback",
+        btnCls: "btn-teal"
+      },
+      {
+        cls: "deluxe",
+        tag: "LARGE · BEST VALUE BUNDLE",
+        title: "All-Assets Studio Deluxe",
+        price: "$19.99",
+        desc: "EN + ZH Full-Color PDFs, EPUB, Printable A4 Posters (EN+ZH), 5-Agent Scripts & Future Series Updates.",
+        cta: "Grab Deluxe Bundle →",
+        urlKey: "deluxe",
+        btnCls: "btn-orange"
+      }
+    ],
     gates: [
       ["1. Real Demand Proof", "Verified paying buyers + 1-star competitor rants this month"],
       ["2. Free-AI Survival", "Normal users CANNOT replicate your output in free ChatGPT in 60s"],
@@ -305,8 +388,9 @@ const I18N = {
     brandPill: "阿呆与老莫工作室 · 书内配套暗格站",
     heroTitle: "《一个人顶十个团队》配套免费工具包",
     heroSub: "别在一个聊天框里把 AI 炒成皮鞋底。立刻拿走 5 个 AI 专员派单提示词、在线测「五问硬门禁」，并分享解锁隐藏番外漫画！",
-    btnPrompts: "免费下载 5 个 AI 员工提示词包 (.md)",
+    btnPrompts: "免费下载中文版 5 个 AI 员工提示词 (.md)",
     btnScore: "在线测「五问硬门禁」 ↓",
+    btnGetBook: "入手全套 32 页正片漫画 ↓",
     kdpNote: "完全免费且严守平台合规：免注册直接下，绝不捆绑任何亚马逊/书店好评返现要求。",
     gateTitle: "1. 开工前先过「五问硬门禁」(不到 16 分死活不写代码)",
     gateSub: "给你的下一个副业点子或小工具打分（0 = 全靠猜，4 = 已有同行成交实据）：",
@@ -316,15 +400,55 @@ const I18N = {
     lblCore: "主力单品定价:",
     lblNet: "扣除通道费净留存 (%):",
     viralTitle: "3. 分享给 1 位搭档朋友 → 秒解锁「隐藏翻车番外漫画 + 海报」",
-    viralSub: "亲眼体验第 11 幕软件级裂变引擎：复制下方专属好友邀约链接发给 1 位朋友，立刻解锁《阿呆狂改 47 版 Logo》番外 3 格漫 + 可打印 A4 工作室墙贴海报 PDF！",
+    viralSub: "亲眼体验第 11 幕软件级裂变引擎：复制下方专属好友邀约链接发给 1 位朋友，立刻解锁《阿呆狂改 47 版 Logo》番外 3 格漫 + 中文高清 A4 墙贴海报 PDF！",
     lblHandle: "你的昵称 / 代号（选填）:",
     btnCopy: "复制邀约链接并解锁",
     btnX: "分享到 X",
     btnReddit: "分享到 Reddit",
     affTitle: "创作者 / 效率博主 30%–50% 联合分销计划",
     affBody: "有自媒体、技术群或独立出海读者群？欢迎挂 Amazon Associates 联盟链接推本书，或联系激活海外豪华数字礼盒 30%–50% 分成通道。",
+    bookTitle: "4. 30 秒免费试看 2 整幕正片 + 获取全书 32 页完全体",
+    bookSub: "拒绝一进门就伸手要钱：先点击放大免费试读第 01 幕和第 08 幕完整漫画，觉得干货笑到你了，再挑下方最适合你的版本：",
+    tierHeading: "选择你的版本（电影院爆米花 3 档定价 · 无任何隐形订阅）：",
+    scopeNote: "消费边界声明：各版本均包含完整 13 幕漫画与 8 张实战抄作业表；配套提示词、算分器与隐藏番外密室永久免费开放。",
     faqTitle: "常见问题 FAQ 与工作室同源小铲子",
     moreTools: "同套一人军团流水线做出的更多实用小铲子：",
+    samples: [
+      ["./assets/sample_zh_p05.jpg", "免费试看 · 第 01 幕：别把 AI 当许愿池（点击查看大图）"],
+      ["./assets/sample_zh_p17.jpg", "免费试看 · 第 08 幕：9 块 9 诅咒与爆米花定价（点击查看大图）"]
+    ],
+    tiers: [
+      {
+        cls: "",
+        tag: "小杯 · 电子书引流档",
+        title: "全彩高清数字电子书",
+        price: "$4.99",
+        desc: "海外 Kindle / 苹果 / 谷歌图书全彩版，手机平板随时刷完 32 页并可直点书内工具链。",
+        cta: "查看海外电子书版本 →",
+        urlKey: "kindle",
+        btnCls: "btn-white"
+      },
+      {
+        cls: "featured",
+        tag: "中杯 · 桌边实体收藏",
+        title: "7\"×10\" 日式网点实体漫画",
+        price: "$13.99",
+        desc: "亚马逊 32 页高清黑白网点印刷，自带纸上打分打卡表，摆桌头随时翻阅。",
+        cta: "直达亚马逊实体书 →",
+        urlKey: "paperback",
+        btnCls: "btn-teal"
+      },
+      {
+        cls: "deluxe",
+        tag: "大杯 · 一鱼多吃豪华全套",
+        title: "中英双语全资产豪华礼盒",
+        price: "$19.99",
+        desc: "全套中英双语 32 页高清全彩 PDF + EPUB + 中英可打印 A4 宣言海报 + 全部工作流源码。",
+        cta: "入手豪华全资产包 →",
+        urlKey: "deluxe",
+        btnCls: "btn-orange"
+      }
+    ],
     gates: [
       ["1. 需求真伪实据", "实搜过前 5 同行真有成交，且扒出了 1–3 星真实差评抱怨"],
       ["2. 防白嫖护城河", "普通人用免费豆包/GPT 无法在 1 分钟内直接免费平替"],
@@ -439,16 +563,43 @@ function renderVault() {
         ["./assets/bonus_p2.jpg", "Panel 2: Mo unplugs the monitor & points at $0.00"],
         ["./assets/bonus_p3.jpg", "Panel 3: Closing buyer #1 on a rough napkin demo!"]
       ];
+  const posterHref = lang === "zh"
+    ? "./downloads/Kill_Zombie_Ideas_Studio_Poster_ZH_A4.pdf"
+    : "./downloads/Kill_Zombie_Ideas_Studio_Poster_A4.pdf";
+  const promptHref = lang === "zh"
+    ? "./downloads/Solo_AI_5_Agent_Prompts_and_Checklist_ZH.md"
+    : "./downloads/Solo_AI_5_Agent_Prompts_and_Checklist.md";
   el.innerHTML = `
     <h3 style="color:var(--teal); margin-bottom:10px;">${lang==='zh'?'🔓 密室已开启！感谢帮阿呆与老莫传火：':'🔓 SECRET VAULT UNLOCKED! Enjoy your bonus drops:'}</h3>
     <div class="strip-grid">
       ${strips.map(s => `<div class="strip-card"><img src="${s[0]}" alt="${s[1]}"/><div class="strip-cap">${s[1]}</div></div>`).join("")}
     </div>
     <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
-      <a class="btn btn-orange" href="./downloads/Kill_Zombie_Ideas_Studio_Poster_A4.pdf" download>${lang==='zh'?'下载可打印 A4 工作室海报 PDF':'Download Printable A4 Wall Poster PDF'}</a>
-      <a class="btn btn-white" href="./downloads/Solo_AI_5_Agent_Prompts_and_Checklist.md" download>${lang==='zh'?'再领 5 员工提示词全集 (.md)':'Download 5-Agent Prompt Kit (.md)'}</a>
+      <a class="btn btn-orange" href="${posterHref}" download>${lang==='zh'?'下载中文可打印 A4 墙贴海报 PDF':'Download Printable A4 Wall Poster PDF'}</a>
+      <a class="btn btn-white" href="${promptHref}" download>${lang==='zh'?'再领中文版 5 员工提示词 (.md)':'Download 5-Agent Prompt Kit (.md)'}</a>
     </div>
   `;
+}
+
+function renderBookShowcase() {
+  const dict = I18N[lang];
+  document.getElementById("sampleGrid").innerHTML = dict.samples.map(s => `
+    <a class="sample-card" href="${s[0]}" target="_blank" rel="noopener">
+      <img src="${s[0]}" alt="${s[1]}" />
+      <div class="sample-cap">${s[1]}</div>
+    </a>
+  `).join("");
+  document.getElementById("tierGrid").innerHTML = dict.tiers.map(t => `
+    <div class="tier-card ${t.cls}">
+      <div>
+        <span class="tier-tag">${t.tag}</span>
+        <h4 style="font-size:20px; font-weight:900; margin:10px 0 6px;">${t.title}</h4>
+        <div class="tier-price">${t.price}</div>
+        <p style="font-size:14px; font-weight:600; margin-top:10px; opacity:0.9;">${t.desc}</p>
+      </div>
+      <a class="btn ${t.btnCls}" href="${STORE_LINKS[t.urlKey]}" target="_blank" rel="noopener" style="text-align:center;">${t.cta}</a>
+    </div>
+  `).join("");
 }
 
 function renderFaq() {
@@ -468,9 +619,20 @@ function applyLang() {
     if (dict[key]) el.textContent = dict[key];
   });
   document.getElementById("langBtn").textContent = lang === "zh" ? "Switch to English" : "切换中文版";
+  document.getElementById("heroCoverImg").src = lang === "zh" ? "./assets/cover_zh.jpg" : "./assets/cover_en.jpg";
+  document.getElementById("heroPromptBtn").href = lang === "zh"
+    ? "./downloads/Solo_AI_5_Agent_Prompts_and_Checklist_ZH.md"
+    : "./downloads/Solo_AI_5_Agent_Prompts_and_Checklist.md";
+  if (refParam) {
+    document.getElementById("refWelcome").style.display = "block";
+    document.getElementById("refWelcomeText").textContent = lang === "zh"
+      ? `🎉 你的朋友「${refParam}」分享了这本书的高能 5 问测分器 & AI 外包指南给你！`
+      : `🎉 Your builder friend "${refParam}" shared Leo & Mo's Solo AI Kit & 5-Gate Validator with you!`;
+  }
   renderGates();
   calcPopcorn();
   renderVault();
+  renderBookShowcase();
   renderFaq();
   updateRefLink();
 }
@@ -481,14 +643,6 @@ function toggleLang() {
 }
 
 (function init() {
-  const params = new URLSearchParams(window.location.search);
-  const ref = params.get("ref");
-  if (ref) {
-    document.getElementById("refWelcome").style.display = "block";
-    document.getElementById("refWelcomeText").textContent = lang === "zh"
-      ? `🎉 你的朋友「${ref}」分享了这本书的高能 5 问测分器 & AI 外包指南给你！`
-      : `🎉 Your builder friend "${ref}" shared Leo & Mo's Solo AI Kit & 5-Gate Validator with you!`;
-  }
   applyLang();
 })();
 </script>
