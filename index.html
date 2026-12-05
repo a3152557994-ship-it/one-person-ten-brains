@@ -16,9 +16,14 @@
         "alternateName": "一个人顶十个团队：阿呆与老莫的 3 分钟 AI 一人公司搞钱漫画",
         "author": { "@type": "Organization", "name": "Leo & Mo Studio" },
         "bookFormat": "https://schema.org/Paperback",
+        "isbn": "9798148323280",
         "numberOfPages": 32,
         "inLanguage": ["en", "zh"],
         "url": "https://a3152557994-ship-it.github.io/one-person-ten-brains/",
+        "sameAs": [
+          "https://www.amazon.com/dp/B0HTKF77F6",
+          "https://www.amazon.com/dp/B0HTPQMJSY"
+        ],
         "description": "A comic business playbook showing solo founders how to split AI into 5 specialized agents, validate demand before coding, price at profitable tiers, rank in AI search (GEO), and kill dead projects in 72 hours."
       },
       {
@@ -267,7 +272,7 @@
     <!-- CREATOR AFFILIATE PARTNER SECTION -->
     <div style="margin-top:20px; background: var(--cream); border:3px solid var(--ink); border-radius:14px; padding:18px;">
       <strong style="font-size:18px; display:block; margin-bottom:6px;" data-i18n="affTitle">Creator &amp; Newsletter Affiliate Program</strong>
-      <p style="font-size:14px; font-weight:600;" data-i18n="affBody">Run an indie hacking blog, AI newsletter, or community? Share your own Amazon Associates tag for the 7"×10" Paperback / Kindle edition OR message us to activate a 30%–50% Creem affiliate split on the Deluxe Digital Kit.</p>
+      <p style="font-size:14px; font-weight:600;" data-i18n="affBody">Run an indie hacking blog, AI newsletter, or community? Share your own Amazon Associates tag for the 7"×10" Paperback or Kindle edition.</p>
     </div>
   </section>
 
@@ -278,28 +283,23 @@
 
     <div class="grid-2" id="sampleGrid" style="margin-bottom:24px;"></div>
 
-    <h3 style="font-size:20px; font-weight:900; margin-bottom:14px;" data-i18n="tierHeading">Choose Your Edition (Cinema Popcorn Pricing · No Subscriptions):</h3>
-    <div class="grid-3" id="tierGrid"></div>
+    <h3 style="font-size:20px; font-weight:900; margin-bottom:14px;" data-i18n="tierHeading">Choose Your Amazon Edition (Zero Subscriptions):</h3>
+    <div class="grid-2" id="tierGrid"></div>
     <div class="badge-note" data-i18n="scopeNote">Clear Scope: Every paid edition includes all 13 comic acts &amp; 8 worksheets. Companion prompts, calculators, and secret comic vault stay 100% free forever.</div>
   </section>
 
-  <!-- SEO + AI GEO FAQ & STUDIO CROSS-LINKS -->
+  <!-- SEO + AI GEO FAQ -->
   <section class="card">
-    <h2 data-i18n="faqTitle">Quick Playbook FAQ &amp; Studio Shovels</h2>
+    <h2 data-i18n="faqTitle">Quick Playbook FAQ</h2>
     <div id="faqList"></div>
-    <div style="margin-top:18px; padding-top:16px; border-top:3px solid var(--ink); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-      <span style="font-weight:800;" data-i18n="moreTools">More Zero-Bloat Micro-Tools from Our Studio:</span>
-      <a class="btn btn-white" href="https://wangtools.itch.io" target="_blank" rel="noopener">wangtools.itch.io →</a>
-    </div>
   </section>
 </div>
 
 <script>
 const BASE_URL = "https://a3152557994-ship-it.github.io/one-person-ten-brains/";
 const STORE_LINKS = {
-  kindle: "https://www.amazon.com/s?k=One+Person+Ten+Brains+Leo+Mo+Studio",
-  paperback: "https://www.amazon.com/s?k=One+Person+Ten+Brains+Leo+Mo+Studio",
-  deluxe: "https://wangtools.itch.io"
+  kindle: "https://www.amazon.com/dp/B0HTKF77F6",
+  paperback: "https://www.amazon.com/dp/B0HTPQMJSY"
 };
 let refParam = new URLSearchParams(window.location.search).get("ref") || "";
 let lang = (navigator.language || "").startsWith("zh") ? "zh" : "en";
@@ -328,13 +328,12 @@ const I18N = {
     btnX: "Share on X",
     btnReddit: "Share on Reddit",
     affTitle: "Creator & Newsletter Affiliate Program",
-    affBody: "Run an indie hacking newsletter, YouTube channel, or maker community? Pair this page with your Amazon Associates tag for the Paperback/Kindle edition or request a 30–50% partner cut on our Deluxe Digital Kit.",
+    affBody: "Run an indie hacking newsletter, YouTube channel, or maker community? Pair this page with your Amazon Associates tag for the Paperback and Kindle editions.",
     bookTitle: "4. Read 2 Free Acts + Get the Complete 32-Page Playbook",
-    bookSub: "Taste the comic style before paying a cent (tap any page to zoom in full-res)—then choose your Cinema Popcorn tier below:",
-    tierHeading: "Choose Your Edition (Zero Subscriptions · Instant Value):",
-    scopeNote: "Crystal-Clear Scope: Every edition delivers all 13 comic acts & 8 worksheets. Prompts, calculators & the bonus vault remain 100% free.",
-    faqTitle: "Quick Playbook FAQ & Studio Shovels",
-    moreTools: "More Zero-Bloat Shovels Built With This Playbook:",
+    bookSub: "Taste the comic style before paying a cent (tap any page to zoom in full-res)—then choose your edition below:",
+    tierHeading: "Choose Your Amazon Edition (Zero Subscriptions · Instant Value):",
+    scopeNote: "Crystal-Clear Scope: Both editions deliver all 13 comic acts & 8 worksheets. Companion prompts, calculators & the bonus vault remain 100% free.",
+    faqTitle: "Quick Playbook FAQ",
     samples: [
       ["./assets/sample_en_p05.jpg", "Free Sample · Act 01: Stop Treating AI Like a Magic Genie (Click to Zoom)"],
       ["./assets/sample_en_p17.jpg", "Free Sample · Act 08: The $1.99 Curse & Cinema Popcorn Pricing (Click to Zoom)"]
@@ -342,33 +341,23 @@ const I18N = {
     tiers: [
       {
         cls: "",
-        tag: "SMALL · HOOK EDITION",
-        title: "Full-Color Digital eBook",
+        tag: "DIGITAL · KINDLE UNLIMITED",
+        title: "Full-Color Kindle eBook",
         price: "$4.99",
-        desc: "Illustrated Kindle & Wide EPUB (Apple Books, Google Play, Kobo). Color art + clickable web links.",
-        cta: "Get on Amazon / Store →",
+        desc: "Illustrated full-color edition for Kindle & Kindle apps. Free to read with Kindle Unlimited or $4.99 to own forever.",
+        cta: "Buy / Read on Amazon →",
         urlKey: "kindle",
-        btnCls: "btn-white"
+        btnCls: "btn-orange"
       },
       {
         cls: "featured",
-        tag: "MEDIUM · MOST POPULAR",
+        tag: "PRINT · MOST POPULAR",
         title: "7\"×10\" Manga Paperback",
         price: "$13.99",
         desc: "32 crisp B&W manga screentone pages on white paper + pen-and-paper worksheets you keep on your desk.",
-        cta: "Order Paperback Edition →",
+        cta: "Order Paperback on Amazon →",
         urlKey: "paperback",
         btnCls: "btn-teal"
-      },
-      {
-        cls: "deluxe",
-        tag: "LARGE · BEST VALUE BUNDLE",
-        title: "All-Assets Studio Deluxe",
-        price: "$19.99",
-        desc: "EN + ZH Full-Color PDFs, EPUB, Printable A4 Posters (EN+ZH), 5-Agent Scripts & Future Series Updates.",
-        cta: "Grab Deluxe Bundle →",
-        urlKey: "deluxe",
-        btnCls: "btn-orange"
       }
     ],
     gates: [
@@ -381,7 +370,7 @@ const I18N = {
     faqs: [
       ["How do I stop my book or tool from smelling like 'AI slop'?", "Never generate text and art in one messy blob. Pin one master character sheet for style lock, generate strictly text-free artwork, render crisp external vector typography, write punchy human comedy with zero buzzwords, and run a blind QA critic pass."],
       ["Does buying the book lock me into a subscription?", "No. Both the paperback/eBook and our companion web hub are zero-subscription tools."],
-      ["Why isn't the eBook enrolled in Kindle Unlimited / KDP Select?", "To stay free to distribute worldwide on Apple Books, Google Play Books, Draft2Digital, and Deluxe Bundles simultaneously from Day 1."]
+      ["Is the eBook available on Kindle Unlimited?", "Yes! The full-color English Kindle eBook is enrolled in KDP Select / Kindle Unlimited for free member reading alongside the $13.99 7\"×10\" manga paperback."]
     ]
   },
   zh: {
@@ -406,13 +395,12 @@ const I18N = {
     btnX: "分享到 X",
     btnReddit: "分享到 Reddit",
     affTitle: "创作者 / 效率博主 30%–50% 联合分销计划",
-    affBody: "有自媒体、技术群或独立出海读者群？欢迎挂 Amazon Associates 联盟链接推本书，或联系激活海外豪华数字礼盒 30%–50% 分成通道。",
+    affBody: "有自媒体、技术群或独立出海读者群？欢迎直接挂你自己的 Amazon Associates 联盟链接推广本书平装纸书与 Kindle 版。",
     bookTitle: "4. 30 秒免费试看 2 整幕正片 + 获取全书 32 页完全体",
     bookSub: "拒绝一进门就伸手要钱：先点击放大免费试读第 01 幕和第 08 幕完整漫画，觉得干货笑到你了，再挑下方最适合你的版本：",
-    tierHeading: "选择你的版本（电影院爆米花 3 档定价 · 无任何隐形订阅）：",
+    tierHeading: "选择你的亚马逊官方版本（无任何隐形订阅）：",
     scopeNote: "消费边界声明：各版本均包含完整 13 幕漫画与 8 张实战抄作业表；配套提示词、算分器与隐藏番外密室永久免费开放。",
-    faqTitle: "常见问题 FAQ 与工作室同源小铲子",
-    moreTools: "同套一人军团流水线做出的更多实用小铲子：",
+    faqTitle: "常见问题 FAQ",
     samples: [
       ["./assets/sample_zh_p05.jpg", "免费试看 · 第 01 幕：别把 AI 当许愿池（点击查看大图）"],
       ["./assets/sample_zh_p17.jpg", "免费试看 · 第 08 幕：9 块 9 诅咒与爆米花定价（点击查看大图）"]
@@ -420,33 +408,23 @@ const I18N = {
     tiers: [
       {
         cls: "",
-        tag: "小杯 · 电子书引流档",
-        title: "全彩高清数字电子书",
+        tag: "数字版 · 支持 KU 会员借阅",
+        title: "全彩高清 Kindle 电子书",
         price: "$4.99",
-        desc: "海外 Kindle / 苹果 / 谷歌图书全彩版，手机平板随时刷完 32 页并可直点书内工具链。",
-        cta: "查看海外电子书版本 →",
+        desc: "全彩高清漫画电子书（支持 Kindle 会员免费借阅），手机/平板随时刷完 32 页并可直点书内工具链。",
+        cta: "直达亚马逊电子书 →",
         urlKey: "kindle",
-        btnCls: "btn-white"
+        btnCls: "btn-orange"
       },
       {
         cls: "featured",
-        tag: "中杯 · 桌边实体收藏",
+        tag: "实体收藏 · 最受欢迎",
         title: "7\"×10\" 日式网点实体漫画",
         price: "$13.99",
         desc: "亚马逊 32 页高清黑白网点印刷，自带纸上打分打卡表，摆桌头随时翻阅。",
         cta: "直达亚马逊实体书 →",
         urlKey: "paperback",
         btnCls: "btn-teal"
-      },
-      {
-        cls: "deluxe",
-        tag: "大杯 · 一鱼多吃豪华全套",
-        title: "中英双语全资产豪华礼盒",
-        price: "$19.99",
-        desc: "全套中英双语 32 页高清全彩 PDF + EPUB + 中英可打印 A4 宣言海报 + 全部工作流源码。",
-        cta: "入手豪华全资产包 →",
-        urlKey: "deluxe",
-        btnCls: "btn-orange"
       }
     ],
     gates: [
@@ -459,7 +437,7 @@ const I18N = {
     faqs: [
       ["怎么做才没有读者讨厌的“塑料 AI 味”？", "坚决图文解耦：底图 100% 无字且死锁三视图人设，文案用矢量排版加接地气笑点，严禁“赋能/闭环”黑话，出厂前必拉只读盲审号挑硬伤。"],
       ["领了书内提示词包还要再花钱吗？", "不用。配套网页与 5 个提示词模板全部零门槛免费拿走，没有隐形订阅扣费。"],
-      ["为什么电子书不参加 KDP Select 90天独占？", "为了从第一天起就能同步铺到苹果图书、谷歌图书和自建豪华礼盒，一鱼多吃不吊死在一棵树上。"]
+      ["电子书加入亚马逊独家（KDP Select）了吗？", "是的！英文全彩 Kindle 版已加入 KDP Select / Kindle Unlimited，会员可直接免费借阅，也可 $4.99 买断或 $13.99 入手 7\"×10\" 实体漫画。"]
     ]
   }
 };
