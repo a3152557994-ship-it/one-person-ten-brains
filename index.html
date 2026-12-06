@@ -184,6 +184,30 @@
       font-size: 13px; font-weight: 700; opacity: 0.85; background: #fff;
       border: 2px solid var(--ink); border-radius: 8px; padding: 8px 12px; margin-top: 12px;
     }
+    .fb-card-wrap { background: var(--peach); }
+    .fb-rate-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+    @media (max-width: 600px) { .fb-rate-row { grid-template-columns: 1fr; } }
+    .fb-rate-btn {
+      background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 12px;
+      padding: 12px 14px; font-weight: 900; font-size: 15px; cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink); transition: transform 0.08s ease, background 0.12s ease;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .fb-rate-btn:hover { transform: translate(-1px, -1px); }
+    .fb-rate-btn.active { background: var(--gold); box-shadow: 2px 2px 0 var(--ink); transform: translate(2px, 2px); }
+    .fb-count {
+      font-size: 12px; font-weight: 800; background: var(--mint); border: 2px solid var(--ink);
+      border-radius: 999px; padding: 1px 8px;
+    }
+    .fb-textarea {
+      width: 100%; min-height: 76px; border: 3px solid var(--ink); border-radius: 10px;
+      padding: 10px 12px; font-family: inherit; font-size: 14px; font-weight: 600; background: #fff;
+      resize: vertical; margin-bottom: 10px;
+    }
+    .fb-status {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px; border: 3px solid var(--ink);
+      background: var(--mint); font-weight: 800; font-size: 14px; display: none;
+    }
   </style>
 </head>
 <body>
@@ -207,9 +231,9 @@
       <h1 data-i18n="heroTitle">One Person, Ten Brains: Free Solo AI Shovel Kit</h1>
       <p class="sub" data-i18n="heroSub">Stop prompting one bot into robotic soup. Grab the exact 5-Agent Prompts, score any business idea in 60 seconds, and unlock our secret comic strips.</p>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <a class="btn btn-orange" id="heroPromptBtn" href="./downloads/Solo_AI_5_Agent_Prompts_and_Checklist.md" download data-i18n="btnPrompts">Download 5-Agent Prompt Kit (.md)</a>
+        <a class="btn btn-orange" id="heroPromptBtn" href="./downloads/Solo_AI_5_Agent_Prompts_and_Checklist.md" download onclick="sendEvent('prompt_download')" data-i18n="btnPrompts">Download 5-Agent Prompt Kit (.md)</a>
         <a class="btn btn-teal" href="#scorecard" data-i18n="btnScore">Run 5-Gate Validator ↓</a>
-        <a class="btn btn-gold" href="#get-book" data-i18n="btnGetBook">Get the Full 32-Page Book ↓</a>
+        <a class="btn btn-gold" href="#reader-feedback" data-i18n="btnFeedbackJump">Drop 3s Feedback ↓</a>
       </div>
       <div class="badge-note" data-i18n="kdpNote">100% Free &amp; Amazon KDP Compliant: No email gate, no paywall, and strictly zero incentives for store reviews.</div>
     </div>
@@ -234,15 +258,15 @@
     <div class="grid-3">
       <div style="background:#fff; border:3px solid var(--ink); border-radius:12px; padding:14px;">
         <label style="display:block; font-weight:800; margin-bottom:6px;" data-i18n="lblTarget">Monthly Profit Goal ($):</label>
-        <input type="number" id="goalInput" value="3000" min="100" step="100" oninput="calcPopcorn()" style="width:100%;" />
+        <input type="number" id="goalInput" value="3000" min="100" step="100" oninput="calcPopcorn(true)" style="width:100%;" />
       </div>
       <div style="background:#fff; border:3px solid var(--ink); border-radius:12px; padding:14px;">
         <label style="display:block; font-weight:800; margin-bottom:6px;" data-i18n="lblCore">Core Tier Price ($):</label>
-        <input type="number" id="priceInput" value="13.99" min="1" step="0.5" oninput="calcPopcorn()" style="width:100%;" />
+        <input type="number" id="priceInput" value="13.99" min="1" step="0.5" oninput="calcPopcorn(true)" style="width:100%;" />
       </div>
       <div style="background:#fff; border:3px solid var(--ink); border-radius:12px; padding:14px;">
         <label style="display:block; font-weight:800; margin-bottom:6px;" data-i18n="lblNet">Keep After Fees (%):</label>
-        <input type="number" id="marginInput" value="70" min="10" max="100" oninput="calcPopcorn()" style="width:100%;" />
+        <input type="number" id="marginInput" value="70" min="10" max="100" oninput="calcPopcorn(true)" style="width:100%;" />
       </div>
     </div>
     <div class="score-banner" id="popcornOut" style="background:#fff; margin-top:16px;"></div>
@@ -276,9 +300,36 @@
     </div>
   </section>
 
+  <!-- 3-SECOND BRUTAL READER FEEDBACK BAR (NO LOGIN · ZERO KDP REVIEW INCENTIVE) -->
+  <section class="card fb-card-wrap" id="reader-feedback">
+    <h2 data-i18n="fbTitle">4. Read the Book? Give Us 3-Second Brutal Feedback (No Login)</h2>
+    <p style="font-weight:600;" data-i18n="fbSub">Be completely honest—no polite fluff. Your blunt vote decides whether we draw Book 2 or fix what felt weak:</p>
+    <div class="fb-rate-row">
+      <button type="button" class="fb-rate-btn" id="rateBtn_worth_it" onclick="selectRating('worth_it')">
+        <span data-i18n="fbWorth">🔥 Worth it</span>
+        <span class="fb-count" id="cnt_worth_it">0</span>
+      </button>
+      <button type="button" class="fb-rate-btn" id="rateBtn_meh" onclick="selectRating('meh')">
+        <span data-i18n="fbMeh">😐 Just okay</span>
+        <span class="fb-count" id="cnt_meh">0</span>
+      </button>
+      <button type="button" class="fb-rate-btn" id="rateBtn_slop" onclick="selectRating('slop')">
+        <span data-i18n="fbSlop">👎 Too shallow</span>
+        <span class="fb-count" id="cnt_slop">0</span>
+      </button>
+    </div>
+    <textarea class="fb-textarea" id="fbComment" maxlength="600" placeholder="Optional: Which comic act helped most, or felt like fluff?"></textarea>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+      <input type="email" id="fbEmail" maxlength="120" placeholder="Optional email (get Book 2 free if we use your tip)" style="flex:1; min-width:220px;" />
+      <button type="button" class="btn btn-teal" id="fbSubmitBtn" onclick="submitFeedback()" data-i18n="fbSubmit">Send Feedback</button>
+    </div>
+    <div class="fb-status" id="fbStatus"></div>
+    <div class="badge-note" data-i18n="fbNote">Direct author feedback only (private inbox, zero spam, strictly independent from Amazon/Google store ratings).</div>
+  </section>
+
   <!-- 30-SECOND COMIC PREVIEW & GET THE FULL BOOK CONVERSION FUNNEL -->
   <section class="card" id="get-book">
-    <h2 data-i18n="bookTitle">4. Read 2 Free Acts + Get the Complete 32-Page Playbook</h2>
+    <h2 data-i18n="bookTitle">5. Read 2 Free Acts + Get the Complete 32-Page Playbook</h2>
     <p style="margin-bottom:16px; font-weight:600;" data-i18n="bookSub">Not sure if a 3-minute comic book beats 300-page textbooks? Read Act 01 &amp; Act 08 in full right now (tap any page to zoom)—then pick your edition below:</p>
 
     <div class="grid-2" id="sampleGrid" style="margin-bottom:24px;"></div>
@@ -297,13 +348,99 @@
 
 <script>
 const BASE_URL = "https://a3152557994-ship-it.github.io/one-person-ten-brains/";
+const FEEDBACK_API = "https://book-feedback-api.a3152557994.workers.dev";
 const STORE_LINKS = {
   kindle: "https://www.amazon.com/dp/B0HTKF77F6",
-  paperback: "https://www.amazon.com/dp/B0HTPQMJSY"
+  paperback: "https://www.amazon.com/dp/B0HTPQMJSY",
+  mianbaoduo: "https://mbd.pub/o/bread/YZaXkpxqaw==",
+  gplay_zh: "https://play.google.com/store/books/details?id=lmg4EgAAQBAJ"
 };
 let refParam = new URLSearchParams(window.location.search).get("ref") || "";
 let lang = (navigator.language || "").startsWith("zh") ? "zh" : "en";
 let unlocked = localStorage.getItem("leo_mo_vault_unlocked") === "1";
+let selectedRating = "";
+const sentEvents = new Set();
+
+function sendEvent(ev) {
+  if (ev !== "store_click" && ev !== "prompt_download" && sentEvents.has(ev)) return;
+  sentEvents.add(ev);
+  const payload = JSON.stringify({ event: ev, lang, ref: refParam || "direct" });
+  try {
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(`${FEEDBACK_API}/api/event`, new Blob([payload], { type: "application/json" }));
+    } else {
+      fetch(`${FEEDBACK_API}/api/event`, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
+    }
+  } catch {}
+}
+
+async function loadPublicCounts() {
+  try {
+    const res = await fetch(`${FEEDBACK_API}/api/public-counts`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.ratings) updateRatingCountsUI(data.ratings);
+  } catch {}
+}
+
+function updateRatingCountsUI(r) {
+  ["worth_it", "meh", "slop"].forEach(k => {
+    const el = document.getElementById(`cnt_${k}`);
+    if (el && typeof r[k] === "number") el.textContent = String(r[k]);
+  });
+}
+
+function selectRating(val) {
+  selectedRating = val;
+  ["worth_it", "meh", "slop"].forEach(k => {
+    const btn = document.getElementById(`rateBtn_${k}`);
+    if (btn) btn.classList.toggle("active", k === val);
+  });
+}
+
+async function submitFeedback() {
+  const statusEl = document.getElementById("fbStatus");
+  if (!selectedRating) {
+    statusEl.style.display = "block";
+    statusEl.style.background = "var(--cream)";
+    statusEl.textContent = lang === "zh" ? "请先点上方 3 个表情按钮里最真实的一个再提交。" : "Pick one of the 3 honest buttons above first.";
+    return;
+  }
+  const btn = document.getElementById("fbSubmitBtn");
+  btn.disabled = true;
+  const comment = (document.getElementById("fbComment").value || "").trim();
+  const email = (document.getElementById("fbEmail").value || "").trim();
+  try {
+    const res = await fetch(`${FEEDBACK_API}/api/feedback`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rating: selectedRating, comment, email, lang, ref: refParam || "direct" })
+    });
+    const data = await res.json();
+    statusEl.style.display = "block";
+    if (res.ok && data.ok) {
+      if (data.ratings) updateRatingCountsUI(data.ratings);
+      statusEl.style.background = "var(--mint)";
+      statusEl.textContent = lang === "zh"
+        ? "✅ 收到你的真话！每一条真实评价作者都会亲自看，感谢帮我们把第 2 册打磨得更狠。"
+        : "✅ Got it! Thanks for the raw feedback—Leo & Mo read every single note before drawing Book 2.";
+      document.getElementById("fbComment").value = "";
+      document.getElementById("fbEmail").value = "";
+    } else if (res.status === 429) {
+      statusEl.style.background = "var(--cream)";
+      statusEl.textContent = lang === "zh" ? "提交太快啦，请 1 分钟后再试。" : "Whoa, too fast—please wait 1 minute before submitting again.";
+    } else {
+      statusEl.style.background = "var(--cream)";
+      statusEl.textContent = lang === "zh" ? "提交失败，请稍后重试。" : "Could not send right now—please try again in a moment.";
+    }
+  } catch {
+    statusEl.style.display = "block";
+    statusEl.style.background = "var(--cream)";
+    statusEl.textContent = lang === "zh" ? "网络开小差了，请稍后重试。" : "Network hiccup—please try again shortly.";
+  } finally {
+    btn.disabled = false;
+  }
+}
 
 const I18N = {
   en: {
@@ -312,6 +449,7 @@ const I18N = {
     heroSub: "Stop prompting one bot into robotic soup. Grab the exact 5-Agent Prompts, score any business idea in 60 seconds, and unlock our secret comic strips.",
     btnPrompts: "Download 5-Agent Prompt Kit (.md)",
     btnScore: "Run 5-Gate Validator ↓",
+    btnFeedbackJump: "Drop 3s Feedback ↓",
     btnGetBook: "Get the Full 32-Page Book ↓",
     kdpNote: "100% Free & Amazon KDP Compliant: No email gate, no paywall, and strictly zero incentives for store reviews.",
     gateTitle: "1. The 5-Question Hard Gate (Pass 16/20 Before Coding)",
@@ -329,7 +467,16 @@ const I18N = {
     btnReddit: "Share on Reddit",
     affTitle: "Creator & Newsletter Affiliate Program",
     affBody: "Run an indie hacking newsletter, YouTube channel, or maker community? Pair this page with your Amazon Associates tag for the Paperback and Kindle editions.",
-    bookTitle: "4. Read 2 Free Acts + Get the Complete 32-Page Playbook",
+    fbTitle: "4. Read the Book? Give Us 3-Second Brutal Feedback (No Login)",
+    fbSub: "Be completely honest—no polite fluff. Your blunt vote decides whether we draw Book 2 or fix what felt weak:",
+    fbWorth: "🔥 Worth it",
+    fbMeh: "😐 Just okay",
+    fbSlop: "👎 Too shallow",
+    fbCommentPh: "Optional: Which comic act helped most, or felt like fluff?",
+    fbEmailPh: "Optional email (get Book 2 free if we use your tip)",
+    fbSubmit: "Send Feedback",
+    fbNote: "Direct author feedback only (private inbox, zero spam, strictly independent from Amazon/Google store ratings).",
+    bookTitle: "5. Read 2 Free Acts + Get the Complete 32-Page Playbook",
     bookSub: "Taste the comic style before paying a cent (tap any page to zoom in full-res)—then choose your edition below:",
     tierHeading: "Choose Your Amazon Edition (Zero Subscriptions · Instant Value):",
     scopeNote: "Crystal-Clear Scope: Both editions deliver all 13 comic acts & 8 worksheets. Companion prompts, calculators & the bonus vault remain 100% free.",
@@ -379,6 +526,7 @@ const I18N = {
     heroSub: "别在一个聊天框里把 AI 炒成皮鞋底。立刻拿走 5 个 AI 专员派单提示词、在线测「五问硬门禁」，并分享解锁隐藏番外漫画！",
     btnPrompts: "免费下载中文版 5 个 AI 员工提示词 (.md)",
     btnScore: "在线测「五问硬门禁」 ↓",
+    btnFeedbackJump: "3 秒匿名留真话 ↓",
     btnGetBook: "入手全套 32 页正片漫画 ↓",
     kdpNote: "完全免费且严守平台合规：免注册直接下，绝不捆绑任何亚马逊/书店好评返现要求。",
     gateTitle: "1. 开工前先过「五问硬门禁」(不到 16 分死活不写代码)",
@@ -396,9 +544,18 @@ const I18N = {
     btnReddit: "分享到 Reddit",
     affTitle: "创作者 / 效率博主 30%–50% 联合分销计划",
     affBody: "有自媒体、技术群或独立出海读者群？欢迎直接挂你自己的 Amazon Associates 联盟链接推广本书平装纸书与 Kindle 版。",
-    bookTitle: "4. 30 秒免费试看 2 整幕正片 + 获取全书 32 页完全体",
+    fbTitle: "4. 读完这本书了？3 秒匿名丢一句真话（免登录）",
+    fbSub: "不要客套话！你的真实吐槽直接决定我们继续画第 2 册还是返工重改：",
+    fbWorth: "🔥 值回票价",
+    fbMeh: "😐 一般般",
+    fbSlop: "👎 太水了",
+    fbCommentPh: "选填：哪一幕最有用，或者哪一页觉得太水直接喷…",
+    fbEmailPh: "选填邮箱（建议被采纳免费送第 2 册完整版）",
+    fbSubmit: "匿名提交真话",
+    fbNote: "仅直达作者私信用于打磨下一册，零推销垃圾邮件，与任何书店平台评分完全无关。",
+    bookTitle: "5. 30 秒免费试看 2 整幕正片 + 获取全书 32 页完全体",
     bookSub: "拒绝一进门就伸手要钱：先点击放大免费试读第 01 幕和第 08 幕完整漫画，觉得干货笑到你了，再挑下方最适合你的版本：",
-    tierHeading: "选择你的亚马逊官方版本（无任何隐形订阅）：",
+    tierHeading: "选择你的官方版本（中文版国内直购 / 英文版亚马逊，无任何隐形订阅）：",
     scopeNote: "消费边界声明：各版本均包含完整 13 幕漫画与 8 张实战抄作业表；配套提示词、算分器与隐藏番外密室永久免费开放。",
     faqTitle: "常见问题 FAQ",
     samples: [
@@ -407,24 +564,44 @@ const I18N = {
     ],
     tiers: [
       {
-        cls: "",
-        tag: "数字版 · 支持 KU 会员借阅",
-        title: "全彩高清 Kindle 电子书",
-        price: "$4.99",
-        desc: "全彩高清漫画电子书（支持 Kindle 会员免费借阅），手机/平板随时刷完 32 页并可直点书内工具链。",
-        cta: "直达亚马逊电子书 →",
-        urlKey: "kindle",
+        cls: "featured",
+        tag: "国内微信直购 · 含 PDF + EPUB + 海报",
+        title: "中文全彩实战完全包（面包多）",
+        price: "¥19.9",
+        desc: "手机/平板/电脑离线永久阅读：32 页高清全彩中文 PDF + 宽屏 EPUB + 附赠 A4 五问排雷海报，微信直购秒发。",
+        cta: "直达面包多微信购买 →",
+        urlKey: "mianbaoduo",
         btnCls: "btn-orange"
       },
       {
-        cls: "featured",
-        tag: "实体收藏 · 最受欢迎",
-        title: "7\"×10\" 日式网点实体漫画",
-        price: "$13.99",
-        desc: "亚马逊 32 页高清黑白网点印刷，自带纸上打分打卡表，摆桌头随时翻阅。",
-        cta: "直达亚马逊实体书 →",
-        urlKey: "paperback",
+        cls: "",
+        tag: "海外华人电子书 · 全球 66 国",
+        title: "中文全彩电子书（Google Play）",
+        price: "US$4.99",
+        desc: "Google Play 图书官方正版上架，海外华人刷卡即读，跨设备同步。",
+        cta: "直达 Google Play 中文版 →",
+        urlKey: "gplay_zh",
         btnCls: "btn-teal"
+      },
+      {
+        cls: "",
+        tag: "英文数字版 · 支持 KU 会员借阅",
+        title: "英文全彩 Kindle 电子书",
+        price: "$4.99",
+        desc: "全彩英文原版（支持 Kindle Unlimited 会员免费借阅），适合出海练英语或对照阅读。",
+        cta: "直达美亚 Kindle 版 →",
+        urlKey: "kindle",
+        btnCls: "btn-white"
+      },
+      {
+        cls: "",
+        tag: "英文实体收藏 · 7\"×10\"",
+        title: "英文日式网点实体漫画",
+        price: "$13.99",
+        desc: "美亚 32 页黑白网点纸书，自带纸上打分打卡表，摆桌头随时翻阅。",
+        cta: "直达美亚实体平装版 →",
+        urlKey: "paperback",
+        btnCls: "btn-white"
       }
     ],
     gates: [
@@ -449,7 +626,7 @@ function renderGates() {
   host.innerHTML = list.map((g, i) => `
     <div class="gate-row">
       <div><strong>${g[0]}</strong><div style="font-size:14px;opacity:0.85;">${g[1]}</div></div>
-      <select data-idx="${i}" onchange="updateScore()">
+      <select data-idx="${i}" onchange="updateScore(true)">
         <option value="0" ${saved[i]==0?'selected':''}>0 - ${lang==='zh'?'全靠脑补':'Guessing'}</option>
         <option value="2" ${saved[i]==2?'selected':''}>2 - ${lang==='zh'?'有点模糊信号':'Partial signal'}</option>
         <option value="3" ${saved[i]==3?'selected':''}>3 - ${lang==='zh'?'证据较实':'Solid proof'}</option>
@@ -460,7 +637,8 @@ function renderGates() {
   updateScore();
 }
 
-function updateScore() {
+function updateScore(userTriggered) {
+  if (userTriggered) sendEvent("gate_score");
   const sels = [...document.querySelectorAll("#gateRows select")];
   const vals = sels.map(s => Number(s.value));
   localStorage.setItem("leo_mo_scores", JSON.stringify(vals));
@@ -484,7 +662,8 @@ function updateScore() {
   }
 }
 
-function calcPopcorn() {
+function calcPopcorn(userTriggered) {
+  if (userTriggered) sendEvent("popcorn_calc");
   const goal = Math.max(1, Number(document.getElementById("goalInput").value) || 3000);
   const price = Math.max(0.5, Number(document.getElementById("priceInput").value) || 13.99);
   const margin = Math.max(5, Math.min(100, Number(document.getElementById("marginInput").value) || 70)) / 100;
@@ -517,6 +696,7 @@ function shareAction(mode) {
   }
   unlocked = true;
   localStorage.setItem("leo_mo_vault_unlocked", "1");
+  sendEvent("vault_unlock");
   renderVault();
 }
 
@@ -575,7 +755,7 @@ function renderBookShowcase() {
         <div class="tier-price">${t.price}</div>
         <p style="font-size:14px; font-weight:600; margin-top:10px; opacity:0.9;">${t.desc}</p>
       </div>
-      <a class="btn ${t.btnCls}" href="${STORE_LINKS[t.urlKey]}" target="_blank" rel="noopener" style="text-align:center;">${t.cta}</a>
+      <a class="btn ${t.btnCls}" href="${STORE_LINKS[t.urlKey]}" target="_blank" rel="noopener" onclick="sendEvent('store_click')" style="text-align:center;">${t.cta}</a>
     </div>
   `).join("");
 }
@@ -601,6 +781,8 @@ function applyLang() {
   document.getElementById("heroPromptBtn").href = lang === "zh"
     ? "./downloads/Solo_AI_5_Agent_Prompts_and_Checklist_ZH.md"
     : "./downloads/Solo_AI_5_Agent_Prompts_and_Checklist.md";
+  document.getElementById("fbComment").placeholder = dict.fbCommentPh;
+  document.getElementById("fbEmail").placeholder = dict.fbEmailPh;
   if (refParam) {
     document.getElementById("refWelcome").style.display = "block";
     document.getElementById("refWelcomeText").textContent = lang === "zh"
@@ -622,6 +804,11 @@ function toggleLang() {
 
 (function init() {
   applyLang();
+  loadPublicCounts();
+  if (!sessionStorage.getItem("leo_mo_visit_logged")) {
+    sessionStorage.setItem("leo_mo_visit_logged", "1");
+    sendEvent("visit");
+  }
 })();
 </script>
 </body>
