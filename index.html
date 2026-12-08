@@ -339,6 +339,14 @@
     <div class="badge-note" data-i18n="scopeNote">Clear Scope: Every paid edition includes all 13 comic acts &amp; 8 worksheets. Companion prompts, calculators, and secret comic vault stay 100% free forever.</div>
   </section>
 
+  <!-- STUDIO LIVE MAKER STACK (CROSS-PRODUCT FUNNEL) -->
+  <section class="card" id="maker-stack" style="background: var(--cream);">
+    <h2 data-i18n="stackTitle">6. Live Maker Stack: Real Tools &amp; Apps Built With This Playbook</h2>
+    <p style="margin-bottom:16px; font-weight:600;" data-i18n="stackSub">Want to run the exact "Deep-Water Pain Scout" and "1-Star Gap Hunter" from Act 02 yourself—or inspect real indie products shipped with this system?</p>
+    <div class="grid-2" id="makerStackGrid"></div>
+    <div class="badge-note" data-i18n="stackNote">Studio Showcase: Live standalone developer APIs and native iOS utilities shipped by our indie studio.</div>
+  </section>
+
   <!-- SEO + AI GEO FAQ -->
   <section class="card">
     <h2 data-i18n="faqTitle">Quick Playbook FAQ</h2>
@@ -362,7 +370,7 @@ let selectedRating = "";
 const sentEvents = new Set();
 
 function sendEvent(ev) {
-  if (ev !== "store_click" && ev !== "prompt_download" && sentEvents.has(ev)) return;
+  if (ev !== "store_click" && ev !== "prompt_download" && ev !== "maker_tool_click" && sentEvents.has(ev)) return;
   sentEvents.add(ev);
   const payload = JSON.stringify({ event: ev, lang, ref: refParam || "direct" });
   try {
@@ -480,6 +488,47 @@ const I18N = {
     bookSub: "Taste the comic style before paying a cent (tap any page to zoom in full-res)—then choose your edition below:",
     tierHeading: "Choose Your Amazon Edition (Zero Subscriptions · Instant Value):",
     scopeNote: "Crystal-Clear Scope: Both editions deliver all 13 comic acts & 8 worksheets. Companion prompts, calculators & the bonus vault remain 100% free.",
+    stackTitle: "6. Live Maker Stack: Real Tools & Apps Built With This Playbook",
+    stackSub: "Want to run the exact 'Deep-Water Pain Scout' from Act 02 yourself—or inspect real indie products shipped with this system?",
+    stackNote: "Studio Showcase: Live developer data APIs on Apify and zero-ad native iOS apps shipped by our studio.",
+    makerStack: [
+      {
+        cls: "featured",
+        tag: "APIFY ACTOR · ACT 02 SCOUT",
+        title: "Store Radar (App Intel)",
+        desc: "Live App Store keyword gaps, competitor review mining & battlecards—the exact scout bot behind our app launches.",
+        cta: "Run on Apify Store →",
+        url: "https://apify.com/radarlabs_dev/store-radar-apify-actor",
+        btnCls: "btn-teal"
+      },
+      {
+        cls: "",
+        tag: "APIFY ACTOR · 1-CALL RECON",
+        title: "Domain X-Ray Intel",
+        desc: "Inspect any site's SaaS stack, security exposure & live Shopify SKU catalog in one pay-per-event API call.",
+        cta: "Inspect on Apify Store →",
+        url: "https://apify.com/radarlabs_dev/domain-xray-intel",
+        btnCls: "btn-orange"
+      },
+      {
+        cls: "",
+        tag: "IOS APP · ZERO SUBSCRIPTION",
+        title: "PureScan: Ingredient Radar",
+        desc: "0.3s offline camera scanner for food, skincare & pet-food additives. No login, zero ads, one-tap side-by-side compare.",
+        cta: "View on App Store →",
+        url: "https://apps.apple.com/us/app/id6837347918",
+        btnCls: "btn-white"
+      },
+      {
+        cls: "deluxe",
+        tag: "IOS APP · RETRO CAMERA",
+        title: "WaitCam: 12h Film Camera",
+        desc: "True disposable-camera ritual: real flash, 35mm grain, 12-hour darkroom lock & Live Activity countdown.",
+        cta: "View on App Store →",
+        url: "https://apps.apple.com/us/app/id6837624010",
+        btnCls: "btn-white"
+      }
+    ],
     faqTitle: "Quick Playbook FAQ",
     samples: [
       ["./assets/sample_en_p05.jpg", "Free Sample · Act 01: Stop Treating AI Like a Magic Genie (Click to Zoom)"],
@@ -557,6 +606,47 @@ const I18N = {
     bookSub: "拒绝一进门就伸手要钱：先点击放大免费试读第 01 幕和第 08 幕完整漫画，觉得干货笑到你了，再挑下方最适合你的版本：",
     tierHeading: "选择你的官方版本（中文版国内直购 / 英文版亚马逊，无任何隐形订阅）：",
     scopeNote: "消费边界声明：各版本均包含完整 13 幕漫画与 8 张实战抄作业表；配套提示词、算分器与隐藏番外密室永久免费开放。",
+    stackTitle: "6. 同款实战工具与上架产品矩阵（按本书方法论做出来的真货）",
+    stackSub: "想直接用第 02 幕里的「深水区痛点侦察兵」抓同行 1 星差评，或者看看这套玩法跑出来的真实出海软件？点开就能试跑：",
+    stackNote: "工作室在架直通车：均为已正式上架 Apify Store 与苹果 App Store 的实盘工具（无强捆绑）。",
+    makerStack: [
+      {
+        cls: "featured",
+        tag: "APIFY 云端工具 · 选品侦察兵",
+        title: "Store Radar（应用商店雷达）",
+        desc: "一键抓取 App Store 同行关键词排名、1 星差评抱怨与竞品对比战报，直接替代手工翻榜找痛点。",
+        cta: "直达 Apify 试跑 →",
+        url: "https://apify.com/radarlabs_dev/store-radar-apify-actor",
+        btnCls: "btn-teal"
+      },
+      {
+        cls: "",
+        tag: "APIFY 云端工具 · 站群透视",
+        title: "Domain X-Ray Intel（域名底牌透视）",
+        desc: "免代理一次调用看清独立站/SaaS 技术栈、隐患漏洞与 Shopify 实时在售 SKU 清单。",
+        cta: "直达 Apify 试跑 →",
+        url: "https://apify.com/radarlabs_dev/domain-xray-intel",
+        btnCls: "btn-orange"
+      },
+      {
+        cls: "",
+        tag: "IOS APP · 0 广告离线买断",
+        title: "PureScan（配料表扫描仪）",
+        desc: "逛超市对着食品/猫狗粮/护肤品配料表 0.3 秒离线揪出添加剂与痛风/控糖雷区，免登录无广告。",
+        cta: "前往 App Store 查看 →",
+        url: "https://apps.apple.com/us/app/id6837347918",
+        btnCls: "btn-white"
+      },
+      {
+        cls: "deluxe",
+        tag: "IOS APP · 复古胶片仪式感",
+        title: "WaitCam（等片相机）",
+        desc: "拍完锁进 12 小时暗房不能偷看重拍，灵动岛实时倒计时统一冲洗出片，还原一次性胶卷体验。",
+        cta: "前往 App Store 查看 →",
+        url: "https://apps.apple.com/us/app/id6837624010",
+        btnCls: "btn-white"
+      }
+    ],
     faqTitle: "常见问题 FAQ",
     samples: [
       ["./assets/sample_zh_p05.jpg", "免费试看 · 第 01 幕：别把 AI 当许愿池（点击查看大图）"],
@@ -756,6 +846,16 @@ function renderBookShowcase() {
         <p style="font-size:14px; font-weight:600; margin-top:10px; opacity:0.9;">${t.desc}</p>
       </div>
       <a class="btn ${t.btnCls}" href="${STORE_LINKS[t.urlKey]}" target="_blank" rel="noopener" onclick="sendEvent('store_click')" style="text-align:center;">${t.cta}</a>
+    </div>
+  `).join("");
+  document.getElementById("makerStackGrid").innerHTML = dict.makerStack.map(s => `
+    <div class="tier-card ${s.cls}">
+      <div>
+        <span class="tier-tag">${s.tag}</span>
+        <h4 style="font-size:20px; font-weight:900; margin:10px 0 6px;">${s.title}</h4>
+        <p style="font-size:14px; font-weight:600; margin-top:6px; opacity:0.9;">${s.desc}</p>
+      </div>
+      <a class="btn ${s.btnCls}" href="${s.url}" target="_blank" rel="noopener" onclick="sendEvent('maker_tool_click')" style="text-align:center;">${s.cta}</a>
     </div>
   `).join("");
 }
