@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Freelance Revision Fee Calculator | How Much to Charge for Extra Work</title>
+<meta name="description" content="Compare your effective hourly rate with and without an extra revision. Estimate an add-on price and save a change request with the new deadline. No account required."><meta name="author" content="Leo and Mo Studio">
+<meta name="referrer" content="no-referrer"><link rel="canonical" href="https://a3152557994-ship-it.github.io/one-person-ten-brains/freelance-revision-calculator/"><meta name="robots" content="max-image-preview:large">
+<meta property="og:title" content="How much does one more revision cost?"><meta property="og:type" content="website"><meta property="og:url" content="https://a3152557994-ship-it.github.io/one-person-ten-brains/freelance-revision-calculator/">
+<meta property="og:description" content="Compare your effective hourly rate with and without an extra revision. Estimate an add-on price and save a change request with the new deadline. No account required."><meta property="og:image" content="https://a3152557994-ship-it.github.io/one-person-ten-brains/freelance-revision-calculator/square-video.jpg">
+<meta property="og:image:alt" content="An editor compares vertical and square versions of a video.">
+<meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance revision fee calculator", "url": "https://a3152557994-ship-it.github.io/one-person-ten-brains/freelance-revision-calculator/", "inLanguage": "en-US", "description": "Compare your effective hourly rate with and without an extra revision. Estimate an add-on price and save a change request with the new deadline. No account required.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "image": "https://a3152557994-ship-it.github.io/one-person-ten-brains/freelance-revision-calculator/square-video.jpg", "author": {"@type": "Organization", "name": "Leo and Mo Studio"}}</script>
+<style>
+*{box-sizing:border-box}body{--ink:#102945;--red:#ad3214;--sand:#fffaf0;--muted:#475e6d;--rule:#c8d0cf;margin:0;font:16px/1.48 system-ui,sans-serif;color:var(--ink);background:#f1eee7;overflow-wrap:anywhere}
+main{max-width:1090px;margin:auto;padding:0 clamp(13px,3.5vw,40px) 40px}header{display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:2px solid var(--ink);padding:19px 0 13px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+header span{color:var(--red)}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #91a2ac;background:white;border-radius:5px;padding:10px 11px;max-width:100%;min-width:0}button,select{cursor:pointer;min-height:44px;font-size:15px;font-weight:650}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2488ad;outline-offset:2px}button:disabled{opacity:.44;cursor:default}button:hover:not(:disabled){background:#fbdcaa}button.ink{background:var(--ink);color:white}button.ink:hover:not(:disabled){background:#225075}h1,h2,p,h3{margin:0}h1{font:700 clamp(32px,5.8vw,61px)/1.04 Georgia,serif;letter-spacing:-.045em}h2{font-size:20px;line-height:1.2}h3{font:700 17px/1.25 system-ui}p.note,.fine{font-size:14px;color:var(--muted)}
+.head{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:25px 0 17px}.head p{margin-top:9px}.controls{display:flex;flex-wrap:wrap;gap:8px}.layout{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}.paper{background:var(--sand);border:1px solid #dbd6c9;border-radius:8px;padding:clamp(15px,2.5vw,24px)}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}input,textarea{width:100%;margin-top:5px;display:block;font-weight:520;font-size:16px;line-height:1.32}input[type=number]{font-variant-numeric:tabular-nums}label{display:block;font-weight:650;font-size:14px;min-width:0}.numbers label{display:flex;flex-direction:column;justify-content:space-between} .left,.right,.output{min-width:0}td{white-space:normal;overflow-wrap:anywhere} table.wide{table-layout:fixed;font-size:13px}table.wide td,table.wide th{white-space:normal;overflow-wrap:anywhere;}textarea{resize:vertical;min-height:72px}label input:invalid{border-color:#bf290f;background:#fff1e8}.label{color:var(--red);font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.1em;margin-bottom:6px}
+.output{background:var(--ink);color:white;border-radius:8px;padding:clamp(17px,2.8vw,28px);font-variant-numeric:tabular-nums}
+.output .label{color:#ffd098}.amount{font:700 clamp(34px,5vw,48px)/1.12 Georgia,serif;color:#ffce87;margin:5px 0 13px;letter-spacing:-.025em}
+table{width:100%;border-collapse:collapse;margin:17px 0;font-size:15px}td,th{padding:11px 3px;text-align:right;border-bottom:1px solid #ffffff50}th:first-child{text-align:left}thead{font-size:13px;color:#dfebf6}tbody th{font-weight:500}td{white-space:nowrap}td.bad{color:#ffab8d;font-weight:bold}
+#warning{background:#254562;padding:12px;border-radius:3px;font-size:15px}#warning.alert{background:#7c291a}#result p+p{margin-top:10px}
+.warning{font-size:14px;color:#8f240d;font-weight:bold}.break{border-top:1px solid var(--rule);padding-top:18px;margin-top:21px}.break p{margin-top:6px}.right{display:grid;gap:16px}.stack{display:grid;gap:12px}.totals{display:flex;justify-content:space-between;gap:10px;font-size:15px}.totals strong{color:#fff0c9;text-align:right}#letter{white-space:pre-wrap;margin:14px 0;font:17px/1.55 Georgia,serif;background:white;padding:16px;border-left:3px solid #d5522a;user-select:text}.modes{display:flex;gap:6px;margin-top:15px}.modes button{flex:1}.modes button[aria-pressed=true]{background:var(--ink);color:white}summary{cursor:pointer;font-weight:700;margin-top:13px}details p{margin-top:9px}#info{font-size:14px;color:var(--muted);padding-top:5px}footer{padding:18px 0;border-top:1px solid var(--rule);margin-top:23px} .view{display:none}
+@media(max-width:795px){.layout{display:flex;flex-direction:column}.left,.right{width:100%}.head{display:block;padding-top:16px}.head .controls{margin-top:12px}.view{display:inline-block}header{font-size:11px}.numbers{gap:11px 10px}.output{scroll-margin-top:14px}.texts label{font-size:14px}.head .note{margin-top:5px}}
+@media(max-width:445px){table{font-size:13px}td,th{padding:9px 2px}thead{font-size:12px}.head button{font-size:13px}.controls{gap:6px}button{padding:9px}.label{letter-spacing:.07em}header{font-size:10px}}
+@media(max-width:374px){table{font-size:12px}td{white-space:normal}h2{font-size:18px}}
+@media print{body,main{background:white;padding:0}header,.head,.left,.output,.modes,.controls,summary,details,.label,footer,#info,.paper h2,.paper p{display:none!important}.layout,.right{display:block}.paper,#letter{border:0;padding:0;background:white}.paper #letter{font:12pt/1.6 Georgia,serif}}
+
+@media screen{
+ header>a,.also a,.about a{color:#833214;text-underline-offset:4px}
+ h1{font-size:clamp(33px,4.9vw,52px);max-width:20ch}
+ .head .controls{justify-content:flex-end}
+ .intro{display:grid;grid-template-columns:minmax(195px,.88fr) 2.3fr;gap:clamp(17px,3vw,34px);align-items:center;background:var(--sand);border:1px solid #d9d3ca;padding:clamp(14px,2vw,24px);border-radius:9px;margin-bottom:18px}
+ .intro img{width:100%;height:auto;display:block;border-radius:5px}
+ .intro h2,.about h2{font:700 clamp(24px,3vw,31px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:.18em 0}
+ .quick{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:.75em 0 0}
+ .quick a{color:var(--red);font-weight:700;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+ .quick a:last-child{color:var(--ink)}
+ #impact{font-size:1.04em;margin-top:.55em}
+ .about{border-left:6px solid #b94321;padding:20px;background:#fffaf0;margin:20px auto 0;display:grid;align-items:center;grid-template-columns:1fr auto;gap:24px}
+ .about .buy{color:white;background:var(--ink);text-decoration:none;border-radius:5px;text-align:center;display:inline-block;font-weight:bold;padding:13px 18px;max-width:240px}
+ .also{padding:16px 0 0;font-size:15px}
+ .totals+.totals{margin-top:8px}
+ .output .check{padding:0;color:#ffddaa;border:none;background:transparent;text-align:left;min-height:40px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+ #result,.texts,#offer,#letter,#replies{scroll-margin-top:16px}
+ .output .totals{color:#f6fbff}
+ #letter{white-space:pre-wrap}
+ .insight{margin-top:12px;padding:12px;border-left:4px solid #c45223;background:#f5e4ce;font-size:.95rem}
+ .insight summary{font-weight:bold;cursor:pointer;min-height:26px}.insight p{margin-top:6px}
+ button,a,select,summary{touch-action:manipulation}button,select{min-height:44px}
+ @media(max-width:795px){.head .controls{justify-content:flex-start}.intro{display:block}.intro img{width:34%;float:right;margin:0 0 9px 12px}.intro p{font-size:15px}.intro h2{font-size:23px}.quick{clear:both;gap:8px}.quick a{font-size:14px}.about{display:block}.about .buy{display:block;margin-top:15px;max-width:none}.intro .label{font-size:10px;letter-spacing:.07em}}
+ @media(max-width:390px){.head .controls{gap:4px}.head button,.head select{padding:6px;font-size:13px}.head select{font-size:16px}h1{font-size:35px}
+ .quick a{font-size:13px}.intro .label{font-size:9px}header{font-size:10px}table{table-layout:fixed;overflow-wrap:anywhere}th,td{white-space:normal}}
+}
+@media print{.intro,.about,.also,.insight,.quick,header,noscript{display:none!important}.paper{break-inside:auto}#letter{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style></head><body><main>
+<header><a href="../?ref=offer-desk">Leo and Mo Studio</a> The Second Client Test</header>
+<div class="head"><div><h1>Freelance revision fee calculator</h1><p class="note">Check a new request. Set a price. Take a draft reply with you.</p></div>
+<div class="controls"><select id="currency" aria-label="Currency"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>CNY</option></select><button id="reset">Load example</button><button id="undo" disabled>Undo reset</button></div></div>
+<div class="intro">
+<picture><source type="image/webp" srcset="square-video.webp"><img width="1200" height="800" src="square-video.jpg" alt="A client asks for square versions of three vertical clips."></picture>
+<div><div class="label">An extra request</div>
+<h2>“Could we get square versions too?”</h2>
+<p>In this example, Mira agreed to three vertical clips. Moving captions, exporting and checking three more files would take 90 minutes.</p>
+<p id="impact">At $480 for six hours, a 3% fee and $18 in costs leave $74.60 an hour. Take on the extra work for free and it drops to $59.68.</p>
+<div class="quick"><a href="#offer">Use my numbers ↓</a><a href="#result">Compare options ↓</a><a href="#replies">Draft a reply ↓</a></div>
+</div></div>
+<noscript><style>.layout,.head .controls,.quick{display:none!important}</style>
+<p>For a $60 hourly target, 90 minutes costs $90 in time. Divide $90 by 0.97 to cover a 3% fee. Round up to $92.79. To keep $74.60 per hour, the same 90 minutes would cost $115.37. Turn on JavaScript to use your own numbers.</p></noscript>
+<div class="layout"><div class="paper left">
+<div class="label">01 / Private calculations</div><h2>The standard job</h2>
+<p class="note" style="margin-top:6px">Replace the example amounts below. Currency changes the label only. Enter zero for any cost or cushion you want to leave out.</p>
+<form id="offer" autocomplete="off" novalidate>
+<div class="numbers">
+<label>Quoted price<input id="price" required type="number" min="0" max="9999999" step=".01" inputmode="decimal" value="480"></label>
+<label>Fee (%)<input id="fee" type="number" min="0" max="99.99" step=".01" required inputmode="decimal" value="3"></label>
+<label>Total working hours<input id="hours" type="number" min=".01" step=".01" max="99999" required inputmode="decimal" value="6"></label>
+<label>Hourly target<input id="target" type="number" min="0" step=".01" max="99999" required inputmode="decimal" value="60"></label>
+<label>Direct costs + fixed fees<input id="cost" type="number" min="0" step=".01" max="9999999" required inputmode="decimal" value="18"></label>
+<label>Planning cushion<input id="buffer" type="number" min="0" step=".01" max="9999999" required inputmode="decimal" value="24"></label>
+</div>
+<div class="break"><h2>The extra request</h2><p class="note">Use the same percentage fee for the extra payment. Count any additional fixed fee in extra costs.</p></div>
+<div class="numbers">
+<label>Extra minutes<input id="mins" type="number" min="0" step="1" max="600000" required inputmode="numeric" value="90"></label>
+<label>Extra charge<input id="charge" type="number" min="0" max="9999999" step=".01" required inputmode="decimal" value="105"></label>
+<label>Extra direct costs<input id="extra" type="number" min="0" step=".01" max="9999999" required inputmode="decimal" value="0"></label>
+<label>Extra cushion<input id="risk" type="number" min="0" step=".01" max="9999999" required inputmode="decimal" value="0"></label>
+</div>
+<div id="warn" class="warning" role="alert"></div>
+<div class="controls" style="margin-top:12px"><button type="button" class="ink view" id="view">See comparison ↓</button></div>
+<div class="break stack texts" id="delivery">
+<div><div class="label">02 / Shareable wording</div><h2>Define the delivery</h2></div>
+<label>Service<input id="what" maxlength="130" value="Three announcement clips"></label>
+<label>What the buyer sends<textarea id="inputs" rows="3" maxlength="550">One interview up to 30 minutes, three timestamps measured from the supplied file, a spelling list and one approval contact.</textarea></label>
+<label>What you deliver<textarea id="outputs" rows="2" maxlength="550">Three captioned vertical MP4 files, 30–45 seconds each, 1080 × 1920 pixels.</textarea></label>
+<label>Included feedback and exclusions<textarea id="review" rows="4" maxlength="750">One combined round of timing and caption preferences. Corrections to the agreed brief are included. Selecting moments, extra formats and publishing are separate.</textarea></label>
+<label>Original timing<input id="due" maxlength="150" value="Monday at 4 pm Eastern, once inputs are confirmed"></label>
+<label>Extra deliverable<input id="add" maxlength="200" value="Three square exports with captions repositioned and checked"></label>
+<label>Timing with the extra<input id="later" maxlength="150" value="Tuesday at 4 pm Eastern"></label>
+</div></form></div>
+<div class="right">
+<div class="output" id="result" tabindex="-1" aria-live="polite">
+<div class="label">Standard job · planning floor</div>
+<div class="amount" id="floor"></div>
+<div class="totals">Extra charge to cover your target and cushion &nbsp;<strong id="minimum"></strong></div>
+<div class="totals">Extra charge to keep the original hourly rate &nbsp;<strong id="protect"></strong></div>
+<button type="button" id="keepRate" class="check">Use this second amount in the draft</button>
+<table><thead><tr><th scope="col">Order</th><th scope="col">Total</th><th scope="col">Per hour</th><th scope="col">Left</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="warning"></p>
+<details><summary>Check the math</summary>
+<p>Per hour uses the amount after percentage fees and direct costs divided by working hours. “Left” deducts target labor and the planning cushion. It is a planning estimate before overhead and taxes.</p>
+<p>The floor covers time, costs and cushion after the percentage fee. The second extra charge instead covers the original effective rate for the extra minutes plus the new direct costs. It omits the extra cushion. It can fall below the target if the original quote was low. Minimums round up to a cent. The extra minimum assumes one extra payment and excludes shortfalls in the base quote.</p><p>“Absorb” includes extra time and costs at the original price. “Requote” adds the extra charge. Allow for overhead, refunds and taxes separately.</p></details>
+</div>
+<div class="paper" id="replies">
+<div class="label">03 / Client copy</div><h2>Read before sending</h2><p class="note">Adjust the example deliverables and dates before using the text. Internal costs and targets stay out of both replies.</p>
+<nav class="quick"><a href="#delivery">Edit deliverables and dates ↑</a></nav><div class="modes"><button id="baseMsg" aria-pressed="true">Base offer</button><button id="newMsg" aria-pressed="false">Change request</button></div>
+<div id="letter" role="region" aria-label="Client draft" tabindex="0"></div>
+<div class="controls"><button id="copy" class="ink">Copy draft</button><button id="save">Save text</button><button id="print">Print draft</button></div>
+<div id="info" role="status"></div>
+</div></div></div>
+<details class="insight"><summary>Should I charge the client at all?</summary>
+<p>Check the agreement. In Mira’s example a name she misspelled is her correction. Moving the opening cut fits the agreed feedback round. Adding a new video shape changes the delivery list. If square files were already promised, that last answer would change.</p></details>
+<aside class="about"><div><div class="label">The Second Client Test · Leo and Mo Studio</div><h2>What did the first client quietly do for you?</h2>
+<p>Maybe they picked the timestamps. The next client hands you an uncut interview. The guide walks through what to ask for, when the clock starts and how to answer a change request. It includes six client replies and a one-page offer you can adapt.</p></div>
+<a class="buy" href="https://www.amazon.com/dp/B0HWJGT44B" rel="noreferrer">See the Kindle guide on Amazon US ↗</a></aside>
+<p class="also">Still choosing what to sell? <a href="../validate-a-business-idea-without-spending-money/">Compare three conversations with potential buyers.</a></p>
+<footer class="fine">The worksheet calculates in your browser. It does not upload your numbers or drafts. Save your text before reloading. Example amounts are illustrative. Copying or saving a draft does not send it to a client.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),fields=[...document.querySelectorAll('input,textarea,select')],num=fields.filter(x=>x.type==='number');
+const read=()=>Object.fromEntries(fields.map(t=>[t.id,t.value]));
+const init=read();let previous=null,mode='extra',canExport=false,restore=null;
+const modes=['copy','save','print'];
+
+const cents=x=>BigInt(Math.round(x*100)),ceilRatio=(a,b)=>Number((a+b-1n)/b)/100;
+const asMoney=x=>x.toFixed(2);
+function render(){
+ const all=read(),currency=all.currency,locale=new Intl.NumberFormat('en-US',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2});
+ const money=v=>locale.format(Math.abs(v)<.0000001?0:v),plain=id=>all[id].trim();
+ $('baseMsg').setAttribute('aria-pressed',String(mode==='base'));$('newMsg').setAttribute('aria-pressed',String(mode==='extra'));
+ $('info').textContent='';$('rows').replaceChildren();$('warn').textContent='';$('warning').classList.remove('alert');
+ canExport=false;modes.forEach(k=>$(k).disabled=true);$('letter').textContent='Complete the fields for this draft.';
+ const bad=num.find(t=>!t.validity.valid||!Number.isFinite(t.valueAsNumber));
+ if(bad){
+  $('floor').textContent='—';$('minimum').textContent='—';$('protect').textContent='—';$('keepRate').disabled=true;$('impact').textContent='Complete the highlighted fields to compare rates.';
+  const prompt=bad.id==='fee'?'Enter a fee from 0 to 99.99%.':bad.id==='hours'?'Working hours must be greater than zero.':'Check the highlighted number and the allowed precision.';
+  $('warning').textContent=prompt;$('warn').textContent=prompt;$('warning').classList.add('alert');return
+ }
+ const {price,fee,hours,target,cost,buffer,mins,charge,extra,risk}=Object.fromEntries(num.map(t=>[t.id,t.valueAsNumber]));const keep=(100-fee)/100;
+ const k=10000n-cents(fee), h=cents(hours), t=cents(target);
+ const min=ceilRatio((h*t+100n*(cents(cost)+cents(buffer)))*100n,k);
+ const more=ceilRatio((BigInt(mins)*t+60n*(cents(extra)+cents(risk)))*10000n,60n*k);
+ const netCents=cents(price)*k-cents(cost)*10000n;
+ const restoreNum=netCents*BigInt(mins)*100n+cents(extra)*10000n*60n*h;
+ restore=netCents<0n?null:ceilRatio(restoreNum,60n*h*k);
+ $('protect').textContent=restore===null?'Reprice the base job first':money(restore);
+ $('keepRate').disabled=restore===null||restore>Number($('charge').max);
+ $('keepRate').textContent=restore===null?'Check your original costs':restore>Number($('charge').max)?'This amount exceeds the entry limit':'Use this second amount in the draft';
+ $('floor').textContent=money(min);$('minimum').textContent=money(more);
+ const states=[['Base',price,hours,cost,buffer],['Absorb',price,hours+mins/60,cost+extra,buffer+risk],['Requote',price+charge,hours+mins/60,cost+extra,buffer+risk]];
+ let metrics=[];
+ for(let [label,total,h,cush,allow] of states){
+  let available=total*keep-cush,rate=available/h,room=available-h*target-allow;metrics.push({rate,room});
+  const tr=document.createElement('tr');
+  for(let [i,text] of [label,money(total),money(rate),money(room)].entries()){
+   const cell=document.createElement(i?'td':'th');cell.textContent=text;
+   if(!i)cell.scope='row';if((i===3&&room<-.000001)||(i===2&&rate<target-.000001))cell.className='bad';tr.append(cell)
+  }$('rows').append(tr)
+ }
+ document.querySelector('table').classList.toggle('wide', Array.from(document.querySelectorAll('td')).some(t=>t.innerText.length>10));
+ const m=metrics,delta=m[0].rate-m[1].rate;
+ const percent=m[0].rate>0&&delta>.005?' ('+(100*delta/m[0].rate).toFixed(1).replace(/\.0$/,'')+'% lower)':'';
+ $('impact').textContent='Your numbers per hour after fees and direct costs: '+money(m[0].rate)+' originally, '+money(m[1].rate)+' if you absorb the extra work'+percent+', or '+money(m[2].rate)+' with the extra charge.';
+ let warning=m[0].room<-.000001?'The base offer is below your floor. Fix that before quoting extras.':m[2].room<-.000001?'Even the revised total falls below your target plus cushion.':charge+.0000001<more?'The extra charge uses up some of the room in the original quote.':delta>0?'Absorbing the request cuts your hourly result by '+money(delta)+'.':'Check that the schedule still fits.';
+ if(m[0].room<-.000001||m[2].room<-.000001||charge+.0000001<more)$('warning').classList.add('alert');
+ $('warning').textContent=warning;
+ const needs=mode==='base'?['what','inputs','outputs','review','due']:['what','due','add','later'];
+ if(needs.some(k=>!plain(k)))return
+ $('letter').textContent=mode==='base'?[plain('what')+' — '+money(price)+' '+currency,'Please send the following.\n'+plain('inputs'),'I will deliver the following.\n'+plain('outputs'),plain('review'),'Timing — '+plain('due'),'Please confirm the inputs and timing before we schedule the work.'].join('\n\n'):
+ [plain('what')+' — requested addition',plain('add'),'This adds '+money(charge)+' '+currency+' to the original '+money(price)+' quote. The revised total is '+money(price+charge)+' '+currency+'.','New timing — '+plain('later'),'We can also keep the original plan at '+money(price)+' with the original timing — '+plain('due')+'.','Please confirm which option you prefer before I begin the additional work.'].join('\n\n');
+ canExport=true;modes.forEach(k=>$(k).disabled=false)
+}
+$('keepRate').onclick=()=>{if(restore===null||$('keepRate').disabled)return;$('charge').value=asMoney(restore);mode='extra';render();$('info').textContent='Draft updated. Check the extra charge and dates.';$('letter').focus()};
+fields.forEach(t=>t.addEventListener('input',render));$('currency').addEventListener('change',render);
+$('offer').onsubmit=e=>e.preventDefault();
+$('newMsg').onclick=()=>{mode='extra';render()};$('baseMsg').onclick=()=>{mode='base';render()};
+function apply(obj){for(const el of fields)el.value=obj[el.id];render()}
+$('reset').onclick=()=>{if(!previous||JSON.stringify(read())!==JSON.stringify(init))previous={v:read(),mode};mode='extra';apply(init);$('undo').disabled=false};
+$('undo').onclick=()=>{if(!previous)return;mode=previous.mode;apply(previous.v);previous=null;$('undo').disabled=true};
+$('view').onclick=()=>{if(num.some(x=>!x.validity.valid)){num.find(x=>!x.validity.valid).focus();return}$('result').focus({preventScroll:true});$('result').scrollIntoView()};
+$('copy').onclick=async()=>{if(!canExport)return;try{await navigator.clipboard.writeText($('letter').textContent);$('info').textContent='Draft copied.'}catch(e){let s=window.getSelection(),a=document.createRange();a.selectNodeContents($('letter'));s.removeAllRanges();s.addRange(a);$('info').textContent='Text selected. Use Copy or Save text.'}};
+$('save').onclick=()=>{if(!canExport)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([$('letter').textContent+'\n'],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=mode==='base'?'offer.txt':'change-request.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)};
+$('print').onclick=()=>{if(canExport)window.print()};render();
+</script></body></html>
