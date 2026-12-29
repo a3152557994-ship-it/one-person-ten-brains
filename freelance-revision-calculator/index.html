@@ -51,6 +51,31 @@ table{width:100%;border-collapse:collapse;margin:17px 0;font-size:15px}td,th{pad
  .quick a{font-size:13px}.intro .label{font-size:9px}header{font-size:10px}table{table-layout:fixed;overflow-wrap:anywhere}th,td{white-space:normal}}
 }
 @media print{.intro,.about,.also,.insight,.quick,header,noscript{display:none!important}.paper{break-inside:auto}#letter{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media screen{
+.swap{color:var(--ink);margin:0 0 18px;background:#fcf8ee;border-radius:7px;border:1px solid #c0c7bd;overflow:hidden;scroll-margin:10px}
+.swap summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 17px;min-height:48px;list-style:none;font-size:17px;font-weight:770}
+.swap summary::-webkit-details-marker{display:none}
+.swap summary span{flex:1}.swap summary small{display:flex;flex:none;gap:8px;align-items:center;font-weight:680;color:var(--red);font-size:14px}
+.swap summary small:after{content:'＋';font-size:18px;font-weight:660}
+.swap[open] summary small:after{content:'−'}
+.swap summary:is(:hover,:focus-visible){background:#f7ead2}
+.swap summary:focus-visible,#edition:focus-visible{outline:3px solid #166787;outline-offset:-3px}
+.pocket{border-top:1px solid #c0c7bd;padding:clamp(17px,3vw,29px);max-width:100%}
+.pocket>*{max-width:67ch;margin:0}
+.pocket h3{margin:7px 0;font:700 clamp(24px,3.3vw,31px)/1.15 Georgia,serif}
+.pocket blockquote{border-left:3px solid var(--red);background:#fff;margin:16px 0;padding:14px 16px;font:20px/1.45 Georgia,serif;max-width:50ch}
+.pocket .edition-row{display:flex;align-items:center;gap:16px;margin-top:18px}
+.edition-row a{flex:none;background:var(--ink);text-decoration:none;font-weight:680;color:white;padding:12px 16px;border-radius:5px;min-height:46px}
+.edition-row a:focus-visible{outline:3px solid #116faa;outline-offset:3px}
+.edition-row span{font-size:13px;color:var(--muted)}
+#edition{scroll-margin-top:10px}
+@media(max-width:550px){.swap summary{font-size:15px;padding:11px 13px}.swap summary small{font-size:12px;gap:4px}.pocket .edition-row{display:grid;gap:10px;text-align:center}.pocket blockquote{font-size:18px;padding:12px}.pocket p{font-size:15px}}
+@media(max-width:350px){.swap summary{flex-wrap:wrap;gap:4px}.swap summary span{min-width:100%}}
+}
+@media print{.swap{display:none!important}}
+#edition{scroll-margin-top:12px}
+.pocket .edition-row a{color:#fff;background:#163530;border-radius:6px;min-height:44px}
+.swap summary small{color:#8b3219}
 </style></head><body><main>
 <header><a href="../?ref=offer-desk">Leo and Mo Studio</a> The Second Client Test</header>
 <div class="head"><div><h1>Freelance revision fee calculator</h1><p class="note">Check a new request. Set a price. Take a draft reply with you.</p></div>
@@ -65,7 +90,17 @@ table{width:100%;border-collapse:collapse;margin:17px 0;font-size:15px}td,th{pad
 </div></div>
 <noscript><style>.layout,.head .controls,.quick{display:none!important}</style>
 <p>For a $60 hourly target, 90 minutes costs $90 in time. Divide $90 by 0.97 to cover a 3% fee. Round up to $92.79. To keep $74.60 per hour, the same 90 minutes would cost $115.37. Turn on JavaScript to use your own numbers.</p></noscript>
-<div class="layout"><div class="paper left">
+<details class="swap" id="swap-card">
+<summary><span>What if the budget stays at $480?</span><small>See the reply</small></summary>
+<div class="pocket">
+<div class="label">The Second Client Test · Chapter 5</div>
+<h3>Swap the third edit for a square version.</h3>
+<p>The client only needs one square version for the launch. Mira checks that making it will take less time than editing the third clip, which she hasn’t started.</p>
+<blockquote>“We can stay at $480 if we replace the third vertical clip with a square version of the first one. That would leave two vertical clips and one square file. I’ll confirm the timing before we change the plan.”</blockquote>
+<p><b>What if the third clip is already done?</b> Dropping it won’t give those hours back. Check what work is actually left before you agree to a swap.</p>
+<div class="edition-row"><a href="#edition">See the ebook · US$4.99</a><span>The quote above is from the book. This example stays fixed when you change the numbers below.</span></div>
+</div>
+</details><div class="layout"><div class="paper left">
 <div class="label">01 / Private calculations</div><h2>The standard job</h2>
 <p class="note" style="margin-top:6px">Replace the example amounts below. Currency changes the label only. Enter zero for any cost or cushion you want to leave out.</p>
 <form id="offer" autocomplete="off" novalidate>
@@ -118,7 +153,7 @@ table{width:100%;border-collapse:collapse;margin:17px 0;font-size:15px}td,th{pad
 </div></div></div>
 <details class="insight"><summary>Should I charge the client at all?</summary>
 <p>Check the agreement. In Mira’s example a name she misspelled is her correction. Moving the opening cut fits the agreed feedback round. Adding a new video shape changes the delivery list. If square files were already promised, that last answer would change.</p></details>
-<aside class="about"><div><div class="label">The Second Client Test · Leo and Mo Studio</div><h2>What did the first client quietly do for you?</h2>
+<aside class="about" id="edition" tabindex="-1"><div><div class="label">The Second Client Test · Leo and Mo Studio</div><h2>What did the first client quietly do for you?</h2>
 <p>Maybe they picked the timestamps. The next client hands you an uncut interview. The guide walks through what to ask for, when the clock starts and how to answer a change request. It includes six client replies and a one-page offer you can adapt.</p></div>
 <div class="stores"><strong>Read a sample or buy · US</strong>
 <a class="buy" href="https://www.amazon.com/dp/B0HWJGT44B" rel="noreferrer">Kindle on Amazon ↗</a>
